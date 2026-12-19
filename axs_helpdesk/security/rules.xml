@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_ticket_user" model="ir.rule">
+            <field name="name">Helpdesk user: own tickets and unassigned tickets of his teams</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="groups" eval="[(4, ref('group_user'))]"/>
+            <field name="domain_force">['|', '|', ('user_id', '=', user.id), ('user_ids', 'in', [user.id]), '&amp;', ('user_id', '=', False), '|', ('team_id', '=', False), ('team_id.member_ids', 'in', [user.id])]</field>
+        </record>
+        <record id="rule_ticket_leader" model="ir.rule">
+            <field name="name">Helpdesk team leader: tickets of his teams</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="groups" eval="[(4, ref('group_leader'))]"/>
+            <field name="domain_force">['|', '|', '|', '|', ('user_id', '=', user.id), ('user_ids', 'in', [user.id]), ('team_id', '=', False), ('team_id.leader_id', '=', user.id), ('team_id.member_ids', 'in', [user.id])]</field>
+        </record>
+        <record id="rule_ticket_manager" model="ir.rule">
+            <field name="name">Helpdesk manager: all tickets</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="groups" eval="[(4, ref('group_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_ticket_portal" model="ir.rule">
+            <field name="name">Helpdesk portal: tickets of the customer's company</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+            <field name="domain_force">[('commercial_partner_id', '=', user.commercial_partner_id.id)]</field>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_ticket_company" model="ir.rule">
+            <field name="name">Helpdesk tickets: allowed companies</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_sla_user" model="ir.rule">
+            <field name="name">Helpdesk user: SLA of his tickets</field>
+            <field name="model_id" ref="model_axd_ticket_sla"/>
+            <field name="groups" eval="[(4, ref('group_user'))]"/>
+            <field name="domain_force">['|', '|', ('ticket_id.user_id', '=', user.id), ('ticket_id.user_ids', 'in', [user.id]), '&amp;', ('ticket_id.user_id', '=', False), '|', ('ticket_id.team_id', '=', False), ('ticket_id.team_id.member_ids', 'in', [user.id])]</field>
+        </record>
+        <record id="rule_sla_leader" model="ir.rule">
+            <field name="name">Helpdesk team leader: SLA of his teams</field>
+            <field name="model_id" ref="model_axd_ticket_sla"/>
+            <field name="groups" eval="[(4, ref('group_leader'))]"/>
+            <field name="domain_force">['|', '|', '|', '|', ('ticket_id.user_id', '=', user.id), ('ticket_id.user_ids', 'in', [user.id]), ('ticket_id.team_id', '=', False), ('ticket_id.team_id.leader_id', '=', user.id), ('ticket_id.team_id.member_ids', 'in', [user.id])]</field>
+        </record>
+        <record id="rule_sla_manager" model="ir.rule">
+            <field name="name">Helpdesk manager: all SLA</field>
+            <field name="model_id" ref="model_axd_ticket_sla"/>
+            <field name="groups" eval="[(4, ref('group_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_team_company" model="ir.rule">
+            <field name="name">Helpdesk teams: allowed companies</field>
+            <field name="model_id" ref="model_axd_team"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_sla_policy_company" model="ir.rule">
+            <field name="name">Helpdesk SLA policies: allowed companies</field>
+            <field name="model_id" ref="model_axd_sla_policy"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dashboard" model="ir.actions.client">
+        <field name="name">Helpdesk Dashboard</field>
+        <field name="tag">axd_dashboard</field>
+        <field name="path">helpdesk</field>
+    </record>
+
+    <menuitem id="menu_root" name="Helpdesk" web_icon="axs_helpdesk,static/description/icon.png" sequence="45" groups="axs_helpdesk.group_user"/>
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_root" action="action_dashboard" sequence="1"/>
+    <menuitem id="menu_tickets_root" name="Tickets" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_tickets" name="All Tickets" parent="menu_tickets_root" action="action_tickets" sequence="1"/>
+    <menuitem id="menu_my_tickets" name="My Tickets" parent="menu_tickets_root" action="action_my_tickets" sequence="2"/>
+    <menuitem id="menu_unassigned" name="Unassigned" parent="menu_tickets_root" action="action_unassigned_tickets" sequence="3"/>
+    <menuitem id="menu_reporting" name="Reporting" parent="menu_root" sequence="50" groups="axs_helpdesk.group_leader"/>
+    <menuitem id="menu_ticket_analysis" name="Ticket Analysis" parent="menu_reporting" action="action_ticket_analysis" sequence="1"/>
+    <menuitem id="menu_sla_analysis" name="SLA Analysis" parent="menu_reporting" action="action_ticket_slas" sequence="2"/>
+    <menuitem id="menu_stage_history" name="Stage History" parent="menu_reporting" action="action_stage_history" sequence="3"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90" groups="axs_helpdesk.group_manager"/>
+    <menuitem id="menu_settings" name="Settings" parent="menu_config" action="action_settings" sequence="1" groups="base.group_system"/>
+    <menuitem id="menu_teams" name="Teams" parent="menu_config" action="action_teams" sequence="10"/>
+    <menuitem id="menu_stages" name="Stages" parent="menu_config" action="action_stages" sequence="20"/>
+    <menuitem id="menu_sla_policies" name="SLA Policies" parent="menu_config" action="action_sla_policies" sequence="30"/>
+    <menuitem id="menu_alarms" name="Ticket Alarms" parent="menu_config" action="action_alarms" sequence="40"/>
+    <menuitem id="menu_types" name="Ticket Types" parent="menu_config" action="action_types" sequence="50"/>
+    <menuitem id="menu_subjects" name="Subject Types" parent="menu_config" action="action_subjects" sequence="55"/>
+    <menuitem id="menu_categories" name="Categories" parent="menu_config" action="action_categories" sequence="60"/>
+    <menuitem id="menu_subcategories" name="Sub-categories" parent="menu_config" action="action_subcategories" sequence="65"/>
+    <menuitem id="menu_priorities" name="Priorities" parent="menu_config" action="action_priorities" sequence="70"/>
+    <menuitem id="menu_tags" name="Tags" parent="menu_config" action="action_tags" sequence="80"/>
+</odoo>

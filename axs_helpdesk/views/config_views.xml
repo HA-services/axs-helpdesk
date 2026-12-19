@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- teams -->
+    <record id="view_team_form" model="ir.ui.view">
+        <field name="name">axd.team.form</field>
+        <field name="model">axd.team</field>
+        <field name="arch" type="xml">
+            <form string="Team">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_axd_open_tickets" type="object" class="oe_stat_button" icon="fa-life-ring">
+                            <field name="open_ticket_count" widget="statinfo" string="Open"/>
+                        </button>
+                        <button name="action_axd_unassigned" type="object" class="oe_stat_button" icon="fa-user-times">
+                            <field name="unassigned_ticket_count" widget="statinfo" string="Unassigned"/>
+                        </button>
+                        <button name="action_axd_overdue" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="overdue_ticket_count" widget="statinfo" string="SLA Failed"/>
+                        </button>
+                        <button name="action_axd_sla_policies" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="sla_policy_count" widget="statinfo" string="SLA Policies"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Technical Support"/></h1>
+                    </div>
+                    <group>
+                        <group string="People">
+                            <field name="leader_id" widget="many2one_avatar_user"/>
+                            <field name="member_ids" widget="many2many_avatar_user"/>
+                            <field name="assign_method"/>
+                        </group>
+                        <group string="Settings">
+                            <field name="is_default"/>
+                            <field name="portal_visible"/>
+                            <field name="resource_calendar_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Email Address" name="alias">
+                        <div class="o_row" colspan="2">
+                            <label for="alias_name" string="Tickets from emails sent to"/>
+                            <field name="alias_name" placeholder="support"/>
+                        </div>
+                        <field name="alias_contact" string="Accept Emails From"/>
+                    </group>
+                    <field name="description" placeholder="Describe the team and the requests it handles."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_team_list" model="ir.ui.view">
+        <field name="name">axd.team.list</field>
+        <field name="model">axd.team</field>
+        <field name="arch" type="xml">
+            <list string="Teams">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="leader_id" widget="many2one_avatar_user"/>
+                <field name="member_ids" widget="many2many_avatar_user"/>
+                <field name="assign_method"/>
+                <field name="is_default"/>
+                <field name="open_ticket_count" string="Open Tickets"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_teams" model="ir.actions.act_window">
+        <field name="name">Teams</field>
+        <field name="res_model">axd.team</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a helpdesk team</p>
+            <p>Teams group the people who handle tickets. Each team can have its own email address, working hours
+                and assignment method.</p>
+        </field>
+    </record>
+
+    <!-- stages -->
+    <record id="view_stage_list" model="ir.ui.view">
+        <field name="name">axd.stage.list</field>
+        <field name="model">axd.stage</field>
+        <field name="arch" type="xml">
+            <list string="Stages">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="is_closed"/>
+                <field name="fold"/>
+                <field name="template_id"/>
+                <field name="team_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_stage_form" model="ir.ui.view">
+        <field name="name">axd.stage.form</field>
+        <field name="model">axd.stage</field>
+        <field name="arch" type="xml">
+            <form string="Stage">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="is_closed"/>
+                            <field name="fold"/>
+                            <field name="template_id" context="{'default_model': 'axd.ticket'}"/>
+                        </group>
+                        <group>
+                            <field name="team_ids" widget="many2many_tags"/>
+                            <field name="next_stage_ids" widget="many2many_tags"/>
+                            <field name="group_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="When should a ticket be in this stage?"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stages" model="ir.actions.act_window">
+        <field name="name">Stages</field>
+        <field name="res_model">axd.stage</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- simple configuration lists -->
+    <record id="view_type_list" model="ir.ui.view">
+        <field name="name">axd.ticket.type.list</field>
+        <field name="model">axd.ticket.type</field>
+        <field name="arch" type="xml">
+            <list string="Ticket Types" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="portal_visible"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_types" model="ir.actions.act_window">
+        <field name="name">Ticket Types</field>
+        <field name="res_model">axd.ticket.type</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_subject_list" model="ir.ui.view">
+        <field name="name">axd.subject.list</field>
+        <field name="model">axd.subject</field>
+        <field name="arch" type="xml">
+            <list string="Subject Types" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_subjects" model="ir.actions.act_window">
+        <field name="name">Subject Types</field>
+        <field name="res_model">axd.subject</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_tag_list" model="ir.ui.view">
+        <field name="name">axd.tag.list</field>
+        <field name="model">axd.tag</field>
+        <field name="arch" type="xml">
+            <list string="Tags" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_tags" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">axd.tag</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_category_list" model="ir.ui.view">
+        <field name="name">axd.category.list</field>
+        <field name="model">axd.category</field>
+        <field name="arch" type="xml">
+            <list string="Categories">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="subcategory_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_category_form" model="ir.ui.view">
+        <field name="name">axd.category.form</field>
+        <field name="model">axd.category</field>
+        <field name="arch" type="xml">
+            <form string="Category">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                    </group>
+                    <field name="subcategory_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_categories" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">axd.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_subcategory_list" model="ir.ui.view">
+        <field name="name">axd.subcategory.list</field>
+        <field name="model">axd.subcategory</field>
+        <field name="arch" type="xml">
+            <list string="Sub-categories" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="category_id"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_subcategories" model="ir.actions.act_window">
+        <field name="name">Sub-categories</field>
+        <field name="res_model">axd.subcategory</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_priority_list" model="ir.ui.view">
+        <field name="name">axd.priority.list</field>
+        <field name="model">axd.priority</field>
+        <field name="arch" type="xml">
+            <list string="Priorities" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="is_default"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_priorities" model="ir.actions.act_window">
+        <field name="name">Priorities</field>
+        <field name="res_model">axd.priority</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- SLA -->
+    <record id="view_sla_policy_list" model="ir.ui.view">
+        <field name="name">axd.sla.policy.list</field>
+        <field name="model">axd.sla.policy</field>
+        <field name="arch" type="xml">
+            <list string="SLA Policies">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="team_ids" widget="many2many_tags"/>
+                <field name="priority_ids" widget="many2many_tags"/>
+                <field name="type_ids" widget="many2many_tags"/>
+                <field name="stage_id"/>
+                <field name="time_hours" widget="float_time"/>
+                <field name="working_hours"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_sla_policy_form" model="ir.ui.view">
+        <field name="name">axd.sla.policy.form</field>
+        <field name="model">axd.sla.policy</field>
+        <field name="arch" type="xml">
+            <form string="SLA Policy">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Urgent tickets solved in 4 hours"/></h1></div>
+                    <group>
+                        <group string="Applies To">
+                            <field name="team_ids" widget="many2many_tags"/>
+                            <field name="priority_ids" widget="many2many_tags"/>
+                            <field name="type_ids" widget="many2many_tags"/>
+                            <field name="category_ids" widget="many2many_tags"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Target">
+                            <field name="stage_id"/>
+                            <field name="time_hours" widget="float_time"/>
+                            <field name="working_hours"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Internal notes about the policy"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_sla_policies" model="ir.actions.act_window">
+        <field name="name">SLA Policies</field>
+        <field name="res_model">axd.sla.policy</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an SLA policy</p>
+            <p>Set how fast tickets must reach a stage, by team, priority, type or category.</p>
+        </field>
+    </record>
+
+    <record id="view_ticket_sla_list" model="ir.ui.view">
+        <field name="name">axd.ticket.sla.list</field>
+        <field name="model">axd.ticket.sla</field>
+        <field name="arch" type="xml">
+            <list string="SLA" create="0" decoration-danger="status == 'failed'" decoration-success="status == 'reached'">
+                <field name="ticket_id"/>
+                <field name="policy_id"/>
+                <field name="team_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="stage_id"/>
+                <field name="deadline"/>
+                <field name="reached_date"/>
+                <field name="delay_hours" widget="float_time"/>
+                <field name="status" widget="badge" decoration-success="status == 'reached'" decoration-info="status == 'ongoing'" decoration-danger="status == 'failed'"/>
+                <field name="approved"/>
+                <button name="action_axd_approve" type="object" string="Approve" icon="fa-check" invisible="approved" groups="axs_helpdesk.group_leader"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ticket_sla_search" model="ir.ui.view">
+        <field name="name">axd.ticket.sla.search</field>
+        <field name="model">axd.ticket.sla</field>
+        <field name="arch" type="xml">
+            <search string="SLA">
+                <field name="ticket_id"/>
+                <field name="policy_id"/>
+                <field name="team_id"/>
+                <field name="user_id"/>
+                <filter name="ongoing" string="Ongoing" domain="[('status', '=', 'ongoing')]"/>
+                <filter name="reached" string="Reached" domain="[('status', '=', 'reached')]"/>
+                <filter name="failed" string="Failed" domain="[('status', '=', 'failed')]"/>
+                <separator/>
+                <filter name="to_approve" string="To Approve" domain="[('approved', '=', False)]"/>
+                <filter name="deadline" string="Deadline" date="deadline"/>
+                <group>
+                    <filter name="group_policy" string="Policy" context="{'group_by': 'policy_id'}"/>
+                    <filter name="group_team" string="Team" context="{'group_by': 'team_id'}"/>
+                    <filter name="group_user" string="Assigned To" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_ticket_sla_pivot" model="ir.ui.view">
+        <field name="name">axd.ticket.sla.pivot</field>
+        <field name="model">axd.ticket.sla</field>
+        <field name="arch" type="xml">
+            <pivot string="SLA Analysis" sample="1">
+                <field name="policy_id" type="row"/>
+                <field name="status" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_ticket_sla_graph" model="ir.ui.view">
+        <field name="name">axd.ticket.sla.graph</field>
+        <field name="model">axd.ticket.sla</field>
+        <field name="arch" type="xml">
+            <graph string="SLA Analysis" type="bar" stacked="1" sample="1">
+                <field name="team_id"/>
+                <field name="status"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_ticket_slas" model="ir.actions.act_window">
+        <field name="name">SLA Analysis</field>
+        <field name="res_model">axd.ticket.sla</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_ticket_sla_search"/>
+    </record>
+
+    <!-- alarms -->
+    <record id="view_alarm_list" model="ir.ui.view">
+        <field name="name">axd.alarm.list</field>
+        <field name="model">axd.alarm</field>
+        <field name="arch" type="xml">
+            <list string="Ticket Alarms" editable="bottom">
+                <field name="alarm_type"/>
+                <field name="duration"/>
+                <field name="interval"/>
+                <field name="team_ids" widget="many2many_tags"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_alarms" model="ir.actions.act_window">
+        <field name="name">Ticket Alarms</field>
+        <field name="res_model">axd.alarm</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a reminder</p>
+            <p>Remind the assigned users by email or pop-up before the SLA deadline of their tickets.</p>
+        </field>
+    </record>
+
+    <!-- stage history -->
+    <record id="view_stage_history_list" model="ir.ui.view">
+        <field name="name">axd.stage.history.list</field>
+        <field name="model">axd.stage.history</field>
+        <field name="arch" type="xml">
+            <list string="Stage History" create="0" edit="0">
+                <field name="date"/>
+                <field name="ticket_id"/>
+                <field name="previous_stage_id"/>
+                <field name="stage_id"/>
+                <field name="hours_in_previous" widget="float_time" sum="Total"/>
+                <field name="user_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_stage_history_pivot" model="ir.ui.view">
+        <field name="name">axd.stage.history.pivot</field>
+        <field name="model">axd.stage.history</field>
+        <field name="arch" type="xml">
+            <pivot string="Stage History">
+                <field name="previous_stage_id" type="row"/>
+                <field name="hours_in_previous" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_stage_history" model="ir.actions.act_window">
+        <field name="name">Stage History</field>
+        <field name="res_model">axd.stage.history</field>
+        <field name="view_mode">list,pivot</field>
+    </record>
+</odoo>

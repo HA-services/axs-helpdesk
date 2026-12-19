@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_breadcrumbs" name="Helpdesk: breadcrumbs" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'axd_tickets'" class="breadcrumb-item active">Tickets</li>
+            <li t-if="page_name in ('axd_ticket', 'axd_new_ticket')" class="breadcrumb-item"><a href="/my/tickets">Tickets</a></li>
+            <li t-if="page_name == 'axd_ticket'" class="breadcrumb-item active"><t t-out="ticket.name"/></li>
+            <li t-if="page_name == 'axd_new_ticket'" class="breadcrumb-item active">New ticket</li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home" name="Helpdesk: portal entry" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_my_home')]" position="before">
+            <t t-set="axd_open_count" t-value="request.env['axd.ticket'].search_count([('is_closed', '=', False)])"/>
+            <div class="alert alert-light border d-flex flex-wrap align-items-center gap-3 my-3 o_axd_portal_entry">
+                <div class="flex-grow-1">
+                    <strong>Support tickets</strong>
+                    <div class="small text-muted" t-if="axd_open_count"><t t-out="axd_open_count"/> open ticket(s)</div>
+                    <div class="small text-muted" t-else="">Need help? Send us a ticket and follow it here.</div>
+                </div>
+                <a href="/my/tickets" class="btn btn-outline-primary">My tickets</a>
+                <a href="/my/tickets/new" class="btn btn-primary">New ticket</a>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="portal_tickets" name="Helpdesk: my tickets">
+        <t t-call="portal.portal_layout">
+            <div class="o_axd_portal">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <h3 class="mb-0">Tickets <small class="text-muted" t-out="total"/></h3>
+                    <a href="/my/tickets/new" class="btn btn-primary o_axd_new">New ticket</a>
+                </div>
+                <form method="get" action="/my/tickets" class="row g-2 align-items-end mb-3 o_axd_filters">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label small text-muted" for="axd_search">Search</label>
+                        <input id="axd_search" type="search" name="search" class="form-control" t-att-value="search" placeholder="Number, subject or text"/>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small text-muted" for="axd_filterby">Show</label>
+                        <select id="axd_filterby" name="filterby" class="form-select">
+                            <t t-foreach="filters" t-as="key">
+                                <option t-att-value="key" t-att-selected="key == filterby" t-out="filters[key]['label']"/>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small text-muted" for="axd_sortby">Sort by</label>
+                        <select id="axd_sortby" name="sortby" class="form-select">
+                            <t t-foreach="sortings" t-as="key">
+                                <option t-att-value="key" t-att-selected="key == sortby" t-out="sortings[key]['label']"/>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small text-muted" for="axd_groupby">Group by</label>
+                        <select id="axd_groupby" name="groupby" class="form-select">
+                            <t t-foreach="groupings" t-as="key">
+                                <option t-att-value="key" t-att-selected="key == groupby" t-out="groupings[key]"/>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <button type="submit" class="btn btn-secondary w-100">Apply</button>
+                    </div>
+                </form>
+                <div t-if="not tickets" class="text-center text-muted border rounded py-5 o_axd_empty">
+                    <p class="mb-2">No ticket found.</p>
+                    <a href="/my/tickets/new">Send us a new ticket</a>
+                </div>
+                <div t-else="" class="table-responsive border rounded">
+                    <table class="table table-hover align-middle mb-0 o_axd_ticket_table">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Number</th>
+                                <th>Subject</th>
+                                <th class="d-none d-md-table-cell">Created on</th>
+                                <th class="d-none d-lg-table-cell">Assigned to</th>
+                                <th class="text-end">Status</th>
+                            </tr>
+                        </thead>
+                        <t t-foreach="groups" t-as="group">
+                            <tbody>
+                                <tr t-if="group_field" class="table-group-divider o_axd_group">
+                                    <th colspan="5"><t t-out="group[0].display_name if group[0] else 'None'"/> <small class="text-muted">(<t t-out="len(group[1])"/>)</small></th>
+                                </tr>
+                                <tr t-foreach="group[1]" t-as="ticket">
+                                    <td><a t-att-href="ticket.get_portal_url()" t-out="ticket.name"/></td>
+                                    <td><a t-att-href="ticket.get_portal_url()" class="text-reset" t-out="ticket.subject"/></td>
+                                    <td class="d-none d-md-table-cell"><span t-field="ticket.create_date" t-options="{'widget': 'date'}"/></td>
+                                    <td class="d-none d-lg-table-cell" t-out="ticket.user_id.sudo().name or ''"/>
+                                    <td class="text-end"><span t-attf-class="badge rounded-pill o_axd_badge #{'text-bg-success' if ticket.is_closed else 'text-bg-info'}" t-out="ticket.stage_id.sudo().name"/></td>
+                                </tr>
+                            </tbody>
+                        </t>
+                    </table>
+                </div>
+                <div t-if="pager" class="o_portal_pager d-flex justify-content-center mt-3">
+                    <t t-call="portal.pager"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_ticket" name="Helpdesk: ticket">
+        <t t-call="portal.portal_layout">
+            <div class="o_axd_portal o_axd_ticket_page">
+                <div t-if="message == 'created'" class="alert alert-success" role="status">Thank you. Your ticket <strong t-out="ticket.name"/> was created. We will get back to you soon.</div>
+                <div class="row g-4">
+                    <div class="col-12 col-lg-8">
+                        <div class="border rounded p-3 p-lg-4">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                                <div>
+                                    <div class="text-muted small" t-out="ticket.name"/>
+                                    <h3 class="mb-1" t-out="ticket.subject"/>
+                                </div>
+                                <span t-attf-class="badge rounded-pill o_axd_badge #{'text-bg-success' if ticket.is_closed else 'text-bg-info'}" t-out="ticket.stage_id.sudo().name"/>
+                            </div>
+                            <hr/>
+                            <div t-if="ticket.description" class="o_axd_description" t-field="ticket.description"/>
+                            <p t-else="" class="text-muted">No description.</p>
+                        </div>
+                        <div class="mt-4 o_axd_conversation">
+                            <t t-call="portal.message_thread"/>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="border rounded p-3 o_axd_side">
+                            <dl class="row mb-0 small">
+                                <dt class="col-5 text-muted fw-normal">Created on</dt><dd class="col-7"><span t-field="ticket.create_date"/></dd>
+                                <dt class="col-5 text-muted fw-normal">Team</dt><dd class="col-7" t-out="ticket.team_id.sudo().name or '-'"/>
+                                <dt class="col-5 text-muted fw-normal">Assigned to</dt><dd class="col-7" t-out="ticket.user_id.sudo().name or '-'"/>
+                                <dt class="col-5 text-muted fw-normal">Priority</dt><dd class="col-7" t-out="ticket.priority_id.sudo().name or '-'"/>
+                                <dt class="col-5 text-muted fw-normal">Type</dt><dd class="col-7" t-out="ticket.type_id.sudo().name or '-'"/>
+                                <dt class="col-5 text-muted fw-normal">Category</dt><dd class="col-7"><t t-out="ticket.category_id.sudo().name or '-'"/><t t-if="ticket.subcategory_id"> / <t t-out="ticket.subcategory_id.sudo().name"/></t></dd>
+                                <t t-if="ticket.close_date">
+                                    <dt class="col-5 text-muted fw-normal">Closed on</dt><dd class="col-7"><span t-field="ticket.close_date"/></dd>
+                                </t>
+                            </dl>
+                            <hr/>
+                            <div class="d-grid gap-2">
+                                <a t-att-href="ticket.get_portal_url(report_type='pdf', download=True)" class="btn btn-secondary o_axd_download">Download PDF</a>
+                                <form t-if="can_close and not ticket.is_closed" method="post" t-attf-action="/my/ticket/#{ticket.id}/close" class="d-grid">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="access_token" t-att-value="ticket.access_token"/>
+                                    <button type="submit" class="btn btn-outline-success o_axd_close">My problem is solved, close the ticket</button>
+                                </form>
+                                <form t-if="can_close and ticket.is_closed" method="post" t-attf-action="/my/ticket/#{ticket.id}/reopen" class="d-grid">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="access_token" t-att-value="ticket.access_token"/>
+                                    <button type="submit" class="btn btn-outline-primary o_axd_reopen">Reopen the ticket</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_new_ticket" name="Helpdesk: new ticket">
+        <t t-call="portal.portal_layout">
+            <div class="o_axd_portal row justify-content-center">
+                <div class="col-12 col-lg-9">
+                    <h3>New ticket</h3>
+                    <p class="text-muted">Tell us what you need. We reply by email and you can follow the ticket here.</p>
+                    <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+                    <form method="post" action="/my/tickets/new" enctype="multipart/form-data" class="o_axd_new_ticket border rounded p-3 p-lg-4">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="mb-3">
+                            <label class="form-label" for="axd_subject">Subject</label>
+                            <input id="axd_subject" name="subject" class="form-control" required="required" maxlength="200" t-att-value="values.get('subject')"/>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-6" t-if="teams">
+                                <label class="form-label" for="axd_team">Team</label>
+                                <select id="axd_team" name="team_id" class="form-select">
+                                    <option value="">Let us choose</option>
+                                    <t t-foreach="teams" t-as="team">
+                                        <option t-att-value="team.id" t-att-selected="str(team.id) == values.get('team_id')" t-out="team.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6" t-if="types">
+                                <label class="form-label" for="axd_type">Type</label>
+                                <select id="axd_type" name="type_id" class="form-select">
+                                    <option value=""/>
+                                    <t t-foreach="types" t-as="ttype">
+                                        <option t-att-value="ttype.id" t-att-selected="str(ttype.id) == values.get('type_id')" t-out="ttype.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6" t-if="categories">
+                                <label class="form-label" for="axd_category">Category</label>
+                                <select id="axd_category" name="category_id" class="form-select">
+                                    <option value=""/>
+                                    <t t-foreach="categories" t-as="category">
+                                        <option t-att-value="category.id" t-att-selected="str(category.id) == values.get('category_id')" t-out="category.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6" t-if="subcategories">
+                                <label class="form-label" for="axd_subcategory">Sub-category</label>
+                                <select id="axd_subcategory" name="subcategory_id" class="form-select">
+                                    <option value=""/>
+                                    <t t-foreach="subcategories" t-as="subcategory">
+                                        <option t-att-value="subcategory.id" t-att-data-category="subcategory.category_id.id" t-att-selected="str(subcategory.id) == values.get('subcategory_id')"><t t-out="subcategory.category_id.name"/>: <t t-out="subcategory.name"/></option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6" t-if="priorities">
+                                <label class="form-label" for="axd_priority">Priority</label>
+                                <select id="axd_priority" name="priority_id" class="form-select">
+                                    <option value=""/>
+                                    <t t-foreach="priorities" t-as="priority">
+                                        <option t-att-value="priority.id" t-att-selected="str(priority.id) == values.get('priority_id')" t-out="priority.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="axd_description">Description</label>
+                            <textarea id="axd_description" name="description" class="form-control" rows="7" placeholder="What happened? What did you expect?"><t t-out="values.get('description') or ''"/></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label" for="axd_attachments">Attachments</label>
+                            <input id="axd_attachments" type="file" name="attachments" class="form-control" multiple="multiple"/>
+                            <div class="form-text">Up to 10 files, <t t-out="max_mb"/> MB each.</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary o_axd_submit">Send ticket</button>
+                            <a href="/my/tickets" class="btn btn-link">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="feedback_page" name="Helpdesk: customer feedback">
+        <t t-call="portal.frontend_layout">
+            <div class="container py-5 o_axd_feedback">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-8 col-lg-6">
+                        <div class="border rounded p-4 bg-white">
+                            <div class="text-muted small" t-out="ticket.name"/>
+                            <h3 t-out="ticket.subject"/>
+                            <div t-if="done" class="alert alert-success mt-3" role="status">Thank you for your feedback.</div>
+                            <div t-if="error" class="alert alert-danger mt-3" role="alert" t-out="error"/>
+                            <form method="post" t-attf-action="/helpdesk/feedback/#{ticket.id}/#{token}" class="mt-3">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <p class="mb-2">How satisfied are you with our help?</p>
+                                <div class="d-flex flex-wrap gap-2 mb-3 o_axd_rating" role="radiogroup">
+                                    <t t-foreach="[('1', 'Very unhappy'), ('2', 'Unhappy'), ('3', 'Neutral'), ('4', 'Happy'), ('5', 'Very happy')]" t-as="choice">
+                                        <input type="radio" class="btn-check" name="rating" t-att-id="'axd_rating_%s' % choice[0]" t-att-value="choice[0]" t-att-checked="current == choice[0]"/>
+                                        <label class="btn btn-outline-primary" t-att-for="'axd_rating_%s' % choice[0]"><strong t-out="choice[0]"/> <span class="small" t-out="choice[1]"/></label>
+                                    </t>
+                                </div>
+                                <label class="form-label" for="axd_comment">Comment (optional)</label>
+                                <textarea id="axd_comment" name="comment" class="form-control mb-3" rows="4"><t t-out="comment"/></textarea>
+                                <button type="submit" class="btn btn-primary o_axd_send_feedback">Send feedback</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
