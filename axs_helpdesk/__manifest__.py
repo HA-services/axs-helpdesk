@@ -1,0 +1,43 @@
+{
+    'name': 'AXSync Helpdesk',
+    'version': '16.0.1.0.0',
+    'summary': 'Support tickets with teams, stages, SLA policies, reminders, customer portal, email channel, '
+               'feedback, merge, mass update, WhatsApp, PDF and dashboard',
+    'description': 'Helpdesk ticketing by AXSync.',
+    'category': 'Services/Helpdesk',
+    'author': 'AXSync',
+    'website': 'https://axsync.com',
+    'support': 'hunain@axsync.com',
+    'license': 'OPL-1',
+    'price': 30.0,
+    'currency': 'USD',
+    'depends': ['mail', 'portal', 'product', 'resource'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.model.access.csv',
+        'security/rules.xml',
+        'report/ticket_report.xml',
+        'data/data.xml',
+        'data/mail_templates.xml',
+        'views/ticket_views.xml',
+        'views/config_views.xml',
+        'views/wizard_views.xml',
+        'views/settings_views.xml',
+        'views/partner_views.xml',
+        'views/menus.xml',
+        'views/portal_templates.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'axs_helpdesk/static/src/scss/dashboard.scss',
+            'axs_helpdesk/static/src/js/dashboard.js',
+            'axs_helpdesk/static/src/xml/dashboard.xml',
+        ],
+        'web.assets_frontend': [
+            'axs_helpdesk/static/src/scss/portal.scss',
+        ],
+    },
+    'images': ['static/description/banner.png'],
+    'installable': True,
+    'application': True,
+}

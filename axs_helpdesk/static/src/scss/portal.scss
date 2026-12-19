@@ -1,0 +1,30 @@
+// AXSync Helpdesk: customer portal and feedback page.
+
+.o_axd_portal {
+    .o_axd_ticket_table td,
+    .o_axd_ticket_table th {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .o_axd_group th {
+        background: #f8fafc;
+        font-weight: 600;
+    }
+
+    .o_axd_badge {
+        font-weight: 600;
+    }
+
+    .o_axd_description img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+.o_axd_portal_entry .btn {
+    white-space: nowrap;
+}
+
+.o_axd_feedback .o_axd_rating label {
+    min-width: 92px;
+}

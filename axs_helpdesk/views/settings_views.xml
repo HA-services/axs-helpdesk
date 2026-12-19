@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.axs.helpdesk</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Helpdesk" string="Helpdesk" data-key="axs_helpdesk" groups="axs_helpdesk.group_manager">
+                    <h2>Ticket Flow</h2>
+<div class="row mt16 o_settings_container" name="axd_flow">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_customer_reply"><div class="o_setting_right_pane"><span class="o_form_label">Customer replies</span><div class="text-muted">Stage of a ticket when the customer replies by email or from the portal.</div><div class="content-group"><div class="mt-2"><field name="axd_customer_reply_stage_id" options="{'no_create': True}"/></div></div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_staff_reply"><div class="o_setting_right_pane"><span class="o_form_label">Staff replies</span><div class="text-muted">Stage of a ticket when your team replies to the customer.</div><div class="content-group"><div class="mt-2"><field name="axd_staff_reply_stage_id" options="{'no_create': True}"/></div></div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_auto_close"><div class="o_setting_left_pane"><field name="axd_auto_close"/></div><div class="o_setting_right_pane"><label for="axd_auto_close"/><div class="text-muted">Close tickets when the customer has not answered your last reply for a number of days.</div><div class="mt-2" attrs="{'invisible': [('axd_auto_close', '=', False)]}">
+                                <field name="axd_auto_close_days" class="oe_inline"/> days, to stage
+                                <field name="axd_auto_close_stage_id" class="oe_inline" options="{'no_create': True}"/>
+                            </div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_teams"><div class="o_setting_right_pane"><span class="o_form_label">Teams, stages and SLA</span><div class="text-muted">Teams, email addresses, stages, SLA policies and reminders.</div><div class="content-group"><div class="mt-2"><div class="mt-2 d-flex flex-column">
+                                <button name="%(axs_helpdesk.action_teams)d" type="action" string="Teams" icon="fa-arrow-right" class="btn-link"/>
+                                <button name="%(axs_helpdesk.action_stages)d" type="action" string="Stages" icon="fa-arrow-right" class="btn-link"/>
+                                <button name="%(axs_helpdesk.action_sla_policies)d" type="action" string="SLA Policies" icon="fa-arrow-right" class="btn-link"/>
+                                <button name="%(axs_helpdesk.action_alarms)d" type="action" string="Ticket Alarms" icon="fa-arrow-right" class="btn-link"/>
+                            </div></div></div></div></div>
+                    </div>
+                    <h2>Customer Portal</h2>
+<div class="row mt16 o_settings_container" name="axd_portal">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_follower"><div class="o_setting_left_pane"><field name="axd_add_customer_follower"/></div><div class="o_setting_right_pane"><label for="axd_add_customer_follower"/><div class="text-muted">Customers follow their tickets and receive the replies of your team.</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_portal_close"><div class="o_setting_left_pane"><field name="axd_portal_close"/></div><div class="o_setting_right_pane"><label for="axd_portal_close"/><div class="text-muted">Customers can close and reopen their tickets from the portal.</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_attachment"><div class="o_setting_right_pane"><span class="o_form_label">Attachments</span><div class="text-muted">Largest file customers can attach to a new ticket from the portal.</div><div class="content-group"><div class="mt-2"><field name="axd_portal_attachment_mb" class="oe_inline"/> MB</div></div></div></div>
+                    </div>
+                    <h2>Notifications</h2>
+<div class="row mt16 o_settings_container" name="axd_mail">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_mail_new"><div class="o_setting_left_pane"><field name="axd_mail_new"/></div><div class="o_setting_right_pane"><label for="axd_mail_new"/><div class="text-muted">Confirm new tickets to the customer by email, with a link to the ticket.</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_mail_assign"><div class="o_setting_left_pane"><field name="axd_mail_assign"/></div><div class="o_setting_right_pane"><label for="axd_mail_assign"/><div class="text-muted">Tell users by email when a ticket is assigned to them.</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_mail_feedback"><div class="o_setting_left_pane"><field name="axd_mail_feedback"/></div><div class="o_setting_right_pane"><label for="axd_mail_feedback"/><div class="text-muted">Ask the customer to rate the help received when a ticket is closed.</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axd_whatsapp"><div class="o_setting_left_pane"><field name="axd_whatsapp"/></div><div class="o_setting_right_pane"><label for="axd_whatsapp"/><div class="text-muted">Send a ticket to the customer by WhatsApp, with the signature of the user.</div></div></div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'axs_helpdesk', 'bin_size': False}</field>
+    </record>
+</odoo>
