@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_form" model="ir.ui.view">
+        <field name="name">axd.ticket.form</field>
+        <field name="model">axd.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Ticket">
+                <header>
+                    <button name="action_axd_reply" type="object" string="Reply" class="btn-primary"/>
+                    <button name="action_axd_send_ticket" type="object" string="Send Ticket"/>
+                    <button name="action_axd_whatsapp" type="object" string="Send by WhatsApp"/>
+                    <button name="action_axd_assign_me" type="object" string="Assign to Me" invisible="user_id"/>
+                    <button name="action_axd_next_stage" type="object" string="Next Stage" invisible="is_closed"/>
+                    <button name="action_axd_close" type="object" string="Close" invisible="is_closed"/>
+                    <button name="action_axd_reopen" type="object" string="Reopen" invisible="not is_closed"/>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1', 'fold_field': 'fold'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_axd_open_slas" type="object" class="oe_stat_button" icon="fa-clock-o" invisible="not sla_count">
+                            <field name="sla_count" widget="statinfo" string="SLA"/>
+                        </button>
+                        <button name="action_axd_partner_tickets" type="object" class="oe_stat_button" icon="fa-life-ring" invisible="not partner_id">
+                            <field name="partner_ticket_count" widget="statinfo" string="Customer Tickets"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Merged" bg_color="text-bg-warning" invisible="not merged_into_id"/>
+                    <widget name="web_ribbon" title="Closed" bg_color="text-bg-success" invisible="not is_closed or merged_into_id"/>
+                    <field name="is_closed" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <div class="oe_title">
+                        <div class="text-muted"><field name="name" readonly="1" class="o_axd_number"/></div>
+                        <h1><field name="subject" placeholder="Short summary of the request"/></h1>
+                    </div>
+                    <group>
+                        <group name="customer" string="Customer">
+                            <field name="partner_id" placeholder="Existing contact"/>
+                            <field name="partner_name"/>
+                            <field name="partner_email" widget="email"/>
+                            <field name="partner_phone" widget="phone"/>
+                        </group>
+                        <group name="assignment" string="Assignment">
+                            <field name="team_id" options="{'no_create': True}"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="user_ids" widget="many2many_avatar_user"/>
+                            <field name="priority_id" options="{'no_create': True}"/>
+                        </group>
+                        <group name="classification" string="Classification">
+                            <field name="type_id" options="{'no_create': True}"/>
+                            <field name="subject_id" options="{'no_create': True}"/>
+                            <field name="category_id" options="{'no_create': True}"/>
+                            <field name="subcategory_id" options="{'no_create': True}" invisible="not category_id"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                        <group name="tracking" string="Tracking">
+                            <field name="sla_deadline" invisible="not sla_deadline"/>
+                            <field name="sla_status" widget="badge" decoration-success="sla_status == 'reached'" decoration-info="sla_status == 'ongoing'" decoration-danger="sla_status == 'failed'"/>
+                            <field name="reply_status" widget="badge" decoration-warning="reply_status == 'customer'" decoration-info="reply_status == 'staff'" invisible="not reply_status"/>
+                            <field name="replied_date" invisible="not replied_date"/>
+                            <field name="create_date" string="Created On"/>
+                            <field name="close_date" invisible="not close_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Describe the request..."/>
+                        </page>
+                        <page string="Products" name="products">
+                            <field name="product_ids">
+                                <list>
+                                    <field name="default_code"/>
+                                    <field name="display_name" string="Product"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="SLA" name="sla" invisible="not sla_ids">
+                            <field name="sla_ids" readonly="1">
+                                <list decoration-danger="status == 'failed'" decoration-success="status == 'reached'">
+                                    <field name="policy_id"/>
+                                    <field name="stage_id"/>
+                                    <field name="deadline"/>
+                                    <field name="reached_date"/>
+                                    <field name="status" widget="badge" decoration-success="status == 'reached'" decoration-info="status == 'ongoing'" decoration-danger="status == 'failed'"/>
+                                    <field name="approved"/>
+                                    <button name="action_axd_approve" type="object" string="Approve" icon="fa-check" invisible="approved" groups="axs_helpdesk.group_leader"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Stage History" name="history">
+                            <field name="history_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="previous_stage_id"/>
+                                    <field name="stage_id"/>
+                                    <field name="hours_in_previous" widget="float_time"/>
+                                    <field name="user_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Customer Feedback" name="feedback" groups="axs_helpdesk.group_leader">
+                            <group>
+                                <group>
+                                    <field name="rating"/>
+                                    <field name="rating_date"/>
+                                </group>
+                                <group>
+                                    <field name="rating_comment"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Other Information" name="other">
+                            <group>
+                                <group>
+                                    <field name="channel"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                                <group>
+                                    <field name="assign_date"/>
+                                    <field name="last_customer_reply"/>
+                                    <field name="last_staff_reply"/>
+                                    <field name="merged_into_id" invisible="not merged_into_id"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ticket_list" model="ir.ui.view">
+        <field name="name">axd.ticket.list</field>
+        <field name="model">axd.ticket</field>
+        <field name="arch" type="xml">
+            <list string="Tickets" multi_edit="1" decoration-muted="is_closed" decoration-danger="sla_status == 'failed' and not is_closed">
+                <field name="is_closed" column_invisible="1"/>
+                <field name="company_id" column_invisible="1"/>
+                <field name="name" readonly="1"/>
+                <field name="subject"/>
+                <field name="partner_id" optional="show"/>
+                <field name="team_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="priority_id" optional="show"/>
+                <field name="type_id" optional="hide"/>
+                <field name="category_id" optional="hide"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="create_date" string="Created On" optional="show"/>
+                <field name="sla_deadline" optional="show"/>
+                <field name="sla_status" widget="badge" decoration-success="sla_status == 'reached'" decoration-info="sla_status == 'ongoing'" decoration-danger="sla_status == 'failed'" optional="hide"/>
+                <field name="reply_status" widget="badge" decoration-warning="reply_status == 'customer'" decoration-info="reply_status == 'staff'" optional="show"/>
+                <field name="stage_id"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="company_id" string="Company" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ticket_kanban" model="ir.ui.view">
+        <field name="name">axd.ticket.kanban</field>
+        <field name="model">axd.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" class="o_axd_ticket_kanban" quick_create="false">
+                <field name="color"/>
+                <field name="sla_status"/>
+                <field name="is_closed"/>
+                <field name="activity_state"/>
+                <progressbar field="sla_status" colors="{&quot;ongoing&quot;: &quot;info&quot;, &quot;reached&quot;: &quot;success&quot;, &quot;failed&quot;: &quot;danger&quot;}"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_axd_card">
+                            <div class="d-flex justify-content-between small text-muted">
+                                <field name="name"/>
+                                <field name="priority_id" widget="badge"/>
+                            </div>
+                            <strong class="d-block my-1"><field name="subject"/></strong>
+                            <div class="small text-muted"><field name="partner_id"/></div>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <div class="d-flex align-items-center gap-1">
+                                    <field name="activity_ids" widget="kanban_activity"/>
+                                    <span t-if="record.sla_status.raw_value == 'failed' and !record.is_closed.raw_value" class="badge text-bg-danger">SLA failed</span>
+                                    <field name="sla_deadline" widget="remaining_days" invisible="not sla_deadline or is_closed"/>
+                                </div>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_ticket_search" model="ir.ui.view">
+        <field name="name">axd.ticket.search</field>
+        <field name="model">axd.ticket</field>
+        <field name="arch" type="xml">
+            <search string="Tickets">
+                <field name="name" string="Ticket" filter_domain="['|', '|', ('name', 'ilike', self), ('subject', 'ilike', self), ('description', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="partner_email"/>
+                <field name="product_ids" string="Product"/>
+                <field name="tag_ids"/>
+                <field name="team_id"/>
+                <field name="user_id"/>
+                <filter name="my_tickets" string="My Tickets" domain="['|', ('user_id', '=', uid), ('user_ids', 'in', [uid])]"/>
+                <filter name="unassigned" string="Unassigned" domain="[('user_id', '=', False)]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('is_closed', '=', False)]"/>
+                <filter name="closed" string="Closed" domain="[('is_closed', '=', True)]"/>
+                <separator/>
+                <filter name="sla_failed" string="SLA Failed" domain="[('sla_status', '=', 'failed')]"/>
+                <filter name="sla_ongoing" string="SLA On Track" domain="[('sla_status', '=', 'ongoing')]"/>
+                <separator/>
+                <filter name="customer_replied" string="Customer Replied" domain="[('reply_status', '=', 'customer')]"/>
+                <filter name="staff_replied" string="Staff Replied" domain="[('reply_status', '=', 'staff')]"/>
+                <separator/>
+                <filter name="created" string="Created On" date="create_date"/>
+                <filter name="closed_on" string="Closed On" date="close_date"/>
+                <separator/>
+                <filter name="archived" string="Archived and Merged" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_team" string="Team" context="{'group_by': 'team_id'}"/>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_user" string="Assigned To" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_priority" string="Priority" context="{'group_by': 'priority_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'type_id'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'commercial_partner_id'}"/>
+                    <filter name="group_created" string="Created On" context="{'group_by': 'create_date:month'}"/>
+                </group>
+                <searchpanel>
+                    <field name="team_id" icon="fa-users" enable_counters="1"/>
+                    <field name="priority_id" icon="fa-flag" select="multi" enable_counters="1"/>
+                    <field name="type_id" icon="fa-tag" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ticket_pivot" model="ir.ui.view">
+        <field name="name">axd.ticket.pivot</field>
+        <field name="model">axd.ticket</field>
+        <field name="arch" type="xml">
+            <pivot string="Ticket Analysis" sample="1">
+                <field name="team_id" type="row"/>
+                <field name="stage_id" type="col"/>
+                <field name="resolution_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ticket_graph" model="ir.ui.view">
+        <field name="name">axd.ticket.graph</field>
+        <field name="model">axd.ticket</field>
+        <field name="arch" type="xml">
+            <graph string="Ticket Analysis" type="bar" sample="1">
+                <field name="create_date" interval="month"/>
+                <field name="team_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_ticket_calendar" model="ir.ui.view">
+        <field name="name">axd.ticket.calendar</field>
+        <field name="model">axd.ticket</field>
+        <field name="arch" type="xml">
+            <calendar string="Tickets" date_start="create_date" color="user_id" mode="month" quick_create="0" event_open_popup="1">
+                <field name="partner_id"/>
+                <field name="stage_id"/>
+                <field name="user_id" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_ticket_activity" model="ir.ui.view">
+        <field name="name">axd.ticket.activity</field>
+        <field name="model">axd.ticket</field>
+        <field name="arch" type="xml">
+            <activity string="Tickets">
+                <templates>
+                    <div t-name="activity-box">
+                        <div>
+                            <field name="subject" display="full"/>
+                            <field name="name" muted="1" display="full"/>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record id="action_tickets" model="ir.actions.act_window">
+        <field name="name">Tickets</field>
+        <field name="res_model">axd.ticket</field>
+        <field name="view_mode">kanban,list,form,calendar,pivot,graph,activity</field>
+        <field name="path">helpdesk-tickets</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first ticket</p>
+            <p>Tickets also arrive from the customer portal and from the email address of each team.</p>
+        </field>
+    </record>
+
+    <record id="action_my_tickets" model="ir.actions.act_window">
+        <field name="name">My Tickets</field>
+        <field name="res_model">axd.ticket</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph,activity</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+        <field name="context">{'search_default_my_tickets': 1, 'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No ticket assigned to you</p>
+            <p>Tickets assigned to you, or on which you work with a colleague, appear here.</p>
+        </field>
+    </record>
+
+    <record id="action_unassigned_tickets" model="ir.actions.act_window">
+        <field name="name">Unassigned Tickets</field>
+        <field name="res_model">axd.ticket</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+        <field name="context">{'search_default_unassigned': 1, 'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Every ticket has an owner</p>
+        </field>
+    </record>
+
+    <record id="action_ticket_analysis" model="ir.actions.act_window">
+        <field name="name">Ticket Analysis</field>
+        <field name="res_model">axd.ticket</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_mass_update" model="ir.actions.act_window">
+        <field name="name">Mass Update</field>
+        <field name="res_model">axd.mass.update</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_axd_ticket"/>
+        <field name="binding_view_types">list,kanban</field>
+    </record>
+
+    <record id="action_merge" model="ir.actions.act_window">
+        <field name="name">Merge Tickets</field>
+        <field name="res_model">axd.merge</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_axd_ticket"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>

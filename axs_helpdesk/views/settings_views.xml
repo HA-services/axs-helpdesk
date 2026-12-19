@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.axs.helpdesk</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Helpdesk" string="Helpdesk" name="axs_helpdesk" logo="/axs_helpdesk/static/description/icon.png" groups="axs_helpdesk.group_manager">
+                    <block title="Ticket Flow" name="axd_flow">
+                        <setting id="axd_customer_reply" string="Customer replies" help="Stage of a ticket when the customer replies by email or from the portal.">
+                            <field name="axd_customer_reply_stage_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting id="axd_staff_reply" string="Staff replies" help="Stage of a ticket when your team replies to the customer.">
+                            <field name="axd_staff_reply_stage_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting id="axd_auto_close" help="Close tickets when the customer has not answered your last reply for a number of days.">
+                            <field name="axd_auto_close"/>
+                            <div class="mt-2" invisible="not axd_auto_close">
+                                <field name="axd_auto_close_days" class="oe_inline"/> days, to stage
+                                <field name="axd_auto_close_stage_id" class="oe_inline" options="{'no_create': True}"/>
+                            </div>
+                        </setting>
+                        <setting id="axd_teams" string="Teams, stages and SLA" help="Teams, email addresses, stages, SLA policies and reminders.">
+                            <div class="mt-2 d-flex flex-column">
+                                <button name="%(axs_helpdesk.action_teams)d" type="action" string="Teams" icon="fa-arrow-right" class="btn-link"/>
+                                <button name="%(axs_helpdesk.action_stages)d" type="action" string="Stages" icon="fa-arrow-right" class="btn-link"/>
+                                <button name="%(axs_helpdesk.action_sla_policies)d" type="action" string="SLA Policies" icon="fa-arrow-right" class="btn-link"/>
+                                <button name="%(axs_helpdesk.action_alarms)d" type="action" string="Ticket Alarms" icon="fa-arrow-right" class="btn-link"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Customer Portal" name="axd_portal">
+                        <setting id="axd_follower" help="Customers follow their tickets and receive the replies of your team.">
+                            <field name="axd_add_customer_follower"/>
+                        </setting>
+                        <setting id="axd_portal_close" help="Customers can close and reopen their tickets from the portal.">
+                            <field name="axd_portal_close"/>
+                        </setting>
+                        <setting id="axd_attachment" string="Attachments" help="Largest file customers can attach to a new ticket from the portal.">
+                            <field name="axd_portal_attachment_mb" class="oe_inline"/> MB
+                        </setting>
+                    </block>
+                    <block title="Notifications" name="axd_mail">
+                        <setting id="axd_mail_new" help="Confirm new tickets to the customer by email, with a link to the ticket.">
+                            <field name="axd_mail_new"/>
+                        </setting>
+                        <setting id="axd_mail_assign" help="Tell users by email when a ticket is assigned to them.">
+                            <field name="axd_mail_assign"/>
+                        </setting>
+                        <setting id="axd_mail_feedback" help="Ask the customer to rate the help received when a ticket is closed.">
+                            <field name="axd_mail_feedback"/>
+                        </setting>
+                        <setting id="axd_whatsapp" help="Send a ticket to the customer by WhatsApp, with the signature of the user.">
+                            <field name="axd_whatsapp"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'axs_helpdesk', 'bin_size': False}</field>
+    </record>
+</odoo>

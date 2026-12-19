@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="axs_helpdesk.Dashboard">
+        <div class="o_action o_axd_dashboard" t-att-data-axd-dashboard="this.uid"/>
+    </t>
+</templates>
