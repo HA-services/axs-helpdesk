@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_ticket_new" model="mail.template">
+            <field name="name">Helpdesk: ticket received</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="subject">[{{ object.name }}] We received your request: {{ object.subject }}</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+            <field name="email_to">{{ '' if object.partner_id else (object.partner_email or '') }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px;">
+    <p>Hello <t t-out="object.partner_id.name or object.partner_name or ''"/>,</p>
+    <p>Thank you for contacting us. Your request has been registered as ticket <strong t-out="object.name"/>
+        and our team <t t-out="object.team_id.name or ''"/> will get back to you.</p>
+    <table style="border-collapse: collapse; margin: 12px 0;">
+        <tr><td style="padding: 4px 12px 4px 0; color: #667085;">Subject</td><td style="padding: 4px 0;" t-out="object.subject"/></tr>
+        <tr t-if="object.priority_id"><td style="padding: 4px 12px 4px 0; color: #667085;">Priority</td><td style="padding: 4px 0;" t-out="object.priority_id.name"/></tr>
+        <tr><td style="padding: 4px 12px 4px 0; color: #667085;">Status</td><td style="padding: 4px 0;" t-out="object.stage_id.name"/></tr>
+    </table>
+    <p>You can reply to this email to add information.</p>
+    <p style="margin: 20px 0;">
+        <a t-att-href="object._axd_portal_url()" style="background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;">View Ticket</a>
+    </p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_ticket_assigned" model="mail.template">
+            <field name="name">Helpdesk: ticket assigned</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="subject">[{{ object.name }}] Ticket assigned to you: {{ object.subject }}</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ ctx.get('axd_recipients') or '' }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px;">
+    <p>Hello,</p>
+    <p>Ticket <strong t-out="object.name"/> has been assigned to you.</p>
+    <table style="border-collapse: collapse; margin: 12px 0;">
+        <tr><td style="padding: 4px 12px 4px 0; color: #667085;">Subject</td><td style="padding: 4px 0;" t-out="object.subject"/></tr>
+        <tr><td style="padding: 4px 12px 4px 0; color: #667085;">Customer</td><td style="padding: 4px 0;" t-out="object.partner_id.display_name or object.partner_name or ''"/></tr>
+        <tr t-if="object.priority_id"><td style="padding: 4px 12px 4px 0; color: #667085;">Priority</td><td style="padding: 4px 0;" t-out="object.priority_id.name"/></tr>
+        <tr t-if="object.sla_deadline"><td style="padding: 4px 12px 4px 0; color: #667085;">SLA deadline (UTC)</td><td style="padding: 4px 0;" t-out="str(object.sla_deadline)[:16]"/></tr>
+    </table>
+    <p style="margin: 20px 0;">
+        <a t-att-href="object._axd_backend_url()" style="background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;">Open Ticket</a>
+    </p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_ticket_reply" model="mail.template">
+            <field name="name">Helpdesk: reply to customer</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="subject">Re: [{{ object.name }}] {{ object.subject }}</field>
+            <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+            <field name="email_to">{{ '' if object.partner_id else (object.partner_email or '') }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px;">
+    <p>Hello <t t-out="object.partner_id.name or object.partner_name or ''"/>,</p>
+    <p><br/></p>
+    <p>Kind regards,<br/><t t-out="user.name"/></p>
+    <p style="margin: 20px 0;">
+        <a t-att-href="object._axd_portal_url()" style="background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;">View Ticket</a>
+    </p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_ticket_summary" model="mail.template">
+            <field name="name">Helpdesk: ticket summary</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="subject">[{{ object.name }}] {{ object.subject }}</field>
+            <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+            <field name="email_to">{{ '' if object.partner_id else (object.partner_email or '') }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="report_template_ids" eval="[(4, ref('action_report_ticket'))]"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px;">
+    <p>Hello <t t-out="object.partner_id.name or object.partner_name or ''"/>,</p>
+    <p>Please find attached the summary of ticket <strong t-out="object.name"/>, currently
+        <strong t-out="object.stage_id.name"/>.</p>
+    <p style="margin: 20px 0;">
+        <a t-att-href="object._axd_portal_url()" style="background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;">View Ticket</a>
+    </p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_ticket_feedback" model="mail.template">
+            <field name="name">Helpdesk: feedback request</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="subject">[{{ object.name }}] How did we do?</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+            <field name="email_to">{{ '' if object.partner_id else (object.partner_email or '') }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px;">
+    <p>Hello <t t-out="object.partner_id.name or object.partner_name or ''"/>,</p>
+    <p>Your ticket <strong t-out="object.name"/> (<t t-out="object.subject"/>) is now closed.
+        How satisfied are you with our help?</p>
+    <t t-set="feedback_url" t-value="object._axd_feedback_url()"/>
+    <table style="border-collapse: collapse; margin: 16px 0;"><tr>
+        <td style="padding: 0 6px 0 0;"><a t-attf-href="#{feedback_url}?rating=1" style="display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #b42318;">1 Very unhappy</a></td>
+        <td style="padding: 0 6px 0 0;"><a t-attf-href="#{feedback_url}?rating=2" style="display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #b54708;">2</a></td>
+        <td style="padding: 0 6px 0 0;"><a t-attf-href="#{feedback_url}?rating=3" style="display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #344054;">3</a></td>
+        <td style="padding: 0 6px 0 0;"><a t-attf-href="#{feedback_url}?rating=4" style="display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #027a48;">4</a></td>
+        <td style="padding: 0;"><a t-attf-href="#{feedback_url}?rating=5" style="display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #027a48;">5 Very happy</a></td>
+    </tr></table>
+    <p>If the problem is not solved, reply to this email and we will reopen the ticket.</p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_ticket_alarm" model="mail.template">
+            <field name="name">Helpdesk: SLA reminder</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="subject">Reminder: [{{ object.name }}] is due soon</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ ctx.get('axd_recipients') or '' }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px;">
+    <p>Hello,</p>
+    <p>The SLA deadline of ticket <strong t-out="object.name"/> (<t t-out="object.subject"/>) is
+        <strong t-out="str(object.sla_deadline)[:16]"/> (UTC).</p>
+    <p style="margin: 20px 0;">
+        <a t-att-href="object._axd_backend_url()" style="background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;">Open Ticket</a>
+    </p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_ticket_in_progress" model="mail.template">
+            <field name="name">Helpdesk: ticket in progress</field>
+            <field name="model_id" ref="model_axd_ticket"/>
+            <field name="subject">[{{ object.name }}] We are working on your request</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+            <field name="email_to">{{ '' if object.partner_id else (object.partner_email or '') }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px;">
+    <p>Hello <t t-out="object.partner_id.name or object.partner_name or ''"/>,</p>
+    <p>Ticket <strong t-out="object.name"/> (<t t-out="object.subject"/>) is now in progress<t t-if="object.user_id"> with <t t-out="object.user_id.name"/></t>.</p>
+    <p style="margin: 20px 0;">
+        <a t-att-href="object._axd_portal_url()" style="background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;">View Ticket</a>
+    </p>
+</div>
+            </field>
+        </record>
+        <record id="stage_in_progress" model="axd.stage">
+            <field name="template_id" ref="mail_ticket_in_progress"/>
+        </record>
+    </data>
+</odoo>

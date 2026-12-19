@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_ticket" model="ir.sequence">
+            <field name="name">Helpdesk Ticket</field>
+            <field name="code">axd.ticket</field>
+            <field name="prefix">HD/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="stage_new" model="axd.stage">
+            <field name="name">New</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="stage_in_progress" model="axd.stage">
+            <field name="name">In Progress</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="stage_waiting" model="axd.stage">
+            <field name="name">Waiting for Customer</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="stage_solved" model="axd.stage">
+            <field name="name">Solved</field>
+            <field name="sequence">30</field>
+            <field name="is_closed" eval="True"/>
+        </record>
+        <record id="stage_cancelled" model="axd.stage">
+            <field name="name">Cancelled</field>
+            <field name="sequence">40</field>
+            <field name="is_closed" eval="True"/>
+            <field name="fold" eval="True"/>
+        </record>
+
+        <record id="priority_urgent" model="axd.priority">
+            <field name="name">Urgent</field>
+            <field name="sequence">1</field>
+            <field name="color">1</field>
+        </record>
+        <record id="priority_high" model="axd.priority">
+            <field name="name">High</field>
+            <field name="sequence">2</field>
+            <field name="color">2</field>
+        </record>
+        <record id="priority_normal" model="axd.priority">
+            <field name="name">Normal</field>
+            <field name="sequence">3</field>
+            <field name="color">4</field>
+            <field name="is_default" eval="True"/>
+        </record>
+        <record id="priority_low" model="axd.priority">
+            <field name="name">Low</field>
+            <field name="sequence">4</field>
+            <field name="color">10</field>
+        </record>
+
+        <record id="type_question" model="axd.ticket.type">
+            <field name="name">Question</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="type_incident" model="axd.ticket.type">
+            <field name="name">Incident</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="type_request" model="axd.ticket.type">
+            <field name="name">Service Request</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="type_feature" model="axd.ticket.type">
+            <field name="name">Feature Request</field>
+            <field name="sequence">4</field>
+        </record>
+
+        <record id="team_support" model="axd.team">
+            <field name="name">Customer Support</field>
+            <field name="is_default" eval="True"/>
+            <field name="leader_id" ref="base.user_admin"/>
+            <field name="member_ids" eval="[(4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="alarm_popup_hour" model="axd.alarm">
+            <field name="alarm_type">popup</field>
+            <field name="duration">1</field>
+            <field name="interval">hours</field>
+        </record>
+
+        <record id="param_customer_reply_stage" model="ir.config_parameter">
+            <field name="key">axs_helpdesk.customer_reply_stage_id</field>
+            <field name="value" eval="str(ref('stage_in_progress'))"/>
+        </record>
+        <record id="param_staff_reply_stage" model="ir.config_parameter">
+            <field name="key">axs_helpdesk.staff_reply_stage_id</field>
+            <field name="value" eval="str(ref('stage_waiting'))"/>
+        </record>
+        <record id="param_close_stage" model="ir.config_parameter">
+            <field name="key">axs_helpdesk.auto_close_stage_id</field>
+            <field name="value" eval="str(ref('stage_solved'))"/>
+        </record>
+    </data>
+
+    <record id="cron_alarms" model="ir.cron">
+        <field name="name">Helpdesk: SLA status and reminders</field>
+        <field name="model_id" ref="model_axd_alarm"/>
+        <field name="state">code</field>
+        <field name="code">model._axd_cron_alarms()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="cron_auto_close" model="ir.cron">
+        <field name="name">Helpdesk: close inactive tickets</field>
+        <field name="model_id" ref="model_axd_ticket"/>
+        <field name="state">code</field>
+        <field name="code">model._axd_cron_auto_close()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

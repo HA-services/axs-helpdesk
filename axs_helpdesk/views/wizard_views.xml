@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mass_update_form" model="ir.ui.view">
+        <field name="name">axd.mass.update.form</field>
+        <field name="model">axd.mass.update</field>
+        <field name="arch" type="xml">
+            <form string="Mass Update">
+                <p class="text-muted">Only the values you fill in are changed, on <field name="ticket_count" class="oe_inline"/> tickets.</p>
+                <field name="ticket_ids" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="team_id" options="{'no_create': True}"/>
+                        <field name="user_id" widget="many2one_avatar_user"/>
+                        <field name="add_user_ids" widget="many2many_avatar_user"/>
+                        <field name="stage_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="priority_id" options="{'no_create': True}"/>
+                        <field name="type_id" options="{'no_create': True}"/>
+                        <field name="category_id" options="{'no_create': True}"/>
+                        <field name="tag_action"/>
+                        <field name="tag_ids" widget="many2many_tags"/>
+                    </group>
+                </group>
+                <field name="note" placeholder="Optional note logged on every ticket"/>
+                <footer>
+                    <button name="action_apply" type="object" string="Update" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_merge_form" model="ir.ui.view">
+        <field name="name">axd.merge.form</field>
+        <field name="model">axd.merge</field>
+        <field name="arch" type="xml">
+            <form string="Merge Tickets">
+                <p class="text-muted">The conversation, attachments, followers, products and tags of the other tickets
+                    move to the ticket you keep. The other tickets are archived.</p>
+                <group>
+                    <field name="target_id" options="{'no_create': True}"/>
+                    <field name="merge_description"/>
+                </group>
+                <field name="ticket_ids" readonly="1">
+                    <tree>
+                        <field name="name"/>
+                        <field name="subject"/>
+                        <field name="partner_id"/>
+                        <field name="create_date"/>
+                        <field name="stage_id"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_merge" type="object" string="Merge" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_whatsapp_form" model="ir.ui.view">
+        <field name="name">axd.whatsapp.wizard.form</field>
+        <field name="model">axd.whatsapp.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send by WhatsApp">
+                <field name="ticket_id" invisible="1"/>
+                <group>
+                    <field name="partner_id" readonly="1"/>
+                    <field name="phone"/>
+                </group>
+                <field name="message" nolabel="1"/>
+                <p class="text-muted small">WhatsApp opens in a new tab with the message ready to send. The message is
+                    logged on the ticket.</p>
+                <footer>
+                    <button name="action_send" type="object" string="Open WhatsApp" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

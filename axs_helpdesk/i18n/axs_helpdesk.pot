@@ -1,0 +1,3112 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* axs_helpdesk
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 11:10+0000\n"
+"PO-Revision-Date: 2026-12-19 11:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/alarm.py:0
+msgid "%(subject)s: SLA deadline %(deadline)s (UTC)"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/alarm.py:0
+msgid "%(type)s %(duration)s %(interval)s before the SLA deadline"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.report,print_report_name:axs_helpdesk.action_report_ticket
+msgid "'Ticket %s' % object.name.replace('/', '-')"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "12 months"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "30 days"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "7 days"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "90 days"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,body_html:axs_helpdesk.mail_ticket_reply
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or object.partner_name or ''\"/>,</p>\n"
+"    <p><br/></p>\n"
+"    <p>Kind regards,<br/><t t-out=\"user.name\"/></p>\n"
+"    <p style=\"margin: 20px 0;\">\n"
+"        <a t-att-href=\"object._axd_portal_url()\" style=\"background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;\">View Ticket</a>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,body_html:axs_helpdesk.mail_ticket_summary
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or object.partner_name or ''\"/>,</p>\n"
+"    <p>Please find attached the summary of ticket <strong t-out=\"object.name\"/>, currently\n"
+"        <strong t-out=\"object.stage_id.name\"/>.</p>\n"
+"    <p style=\"margin: 20px 0;\">\n"
+"        <a t-att-href=\"object._axd_portal_url()\" style=\"background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;\">View Ticket</a>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,body_html:axs_helpdesk.mail_ticket_new
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or object.partner_name or ''\"/>,</p>\n"
+"    <p>Thank you for contacting us. Your request has been registered as ticket <strong t-out=\"object.name\"/>\n"
+"        and our team <t t-out=\"object.team_id.name or ''\"/> will get back to you.</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 12px 0;\">\n"
+"        <tr><td style=\"padding: 4px 12px 4px 0; color: #667085;\">Subject</td><td style=\"padding: 4px 0;\" t-out=\"object.subject\"/></tr>\n"
+"        <tr t-if=\"object.priority_id\"><td style=\"padding: 4px 12px 4px 0; color: #667085;\">Priority</td><td style=\"padding: 4px 0;\" t-out=\"object.priority_id.name\"/></tr>\n"
+"        <tr><td style=\"padding: 4px 12px 4px 0; color: #667085;\">Status</td><td style=\"padding: 4px 0;\" t-out=\"object.stage_id.name\"/></tr>\n"
+"    </table>\n"
+"    <p>You can reply to this email to add information.</p>\n"
+"    <p style=\"margin: 20px 0;\">\n"
+"        <a t-att-href=\"object._axd_portal_url()\" style=\"background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;\">View Ticket</a>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,body_html:axs_helpdesk.mail_ticket_in_progress
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or object.partner_name or ''\"/>,</p>\n"
+"    <p>Ticket <strong t-out=\"object.name\"/> (<t t-out=\"object.subject\"/>) is now in progress<t t-if=\"object.user_id\"> with <t t-out=\"object.user_id.name\"/></t>.</p>\n"
+"    <p style=\"margin: 20px 0;\">\n"
+"        <a t-att-href=\"object._axd_portal_url()\" style=\"background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;\">View Ticket</a>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,body_html:axs_helpdesk.mail_ticket_feedback
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or object.partner_name or ''\"/>,</p>\n"
+"    <p>Your ticket <strong t-out=\"object.name\"/> (<t t-out=\"object.subject\"/>) is now closed.\n"
+"        How satisfied are you with our help?</p>\n"
+"    <t t-set=\"feedback_url\" t-value=\"object._axd_feedback_url()\"/>\n"
+"    <table style=\"border-collapse: collapse; margin: 16px 0;\"><tr>\n"
+"        <td style=\"padding: 0 6px 0 0;\"><a t-attf-href=\"#{feedback_url}?rating=1\" style=\"display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #b42318;\">1 Very unhappy</a></td>\n"
+"        <td style=\"padding: 0 6px 0 0;\"><a t-attf-href=\"#{feedback_url}?rating=2\" style=\"display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #b54708;\">2</a></td>\n"
+"        <td style=\"padding: 0 6px 0 0;\"><a t-attf-href=\"#{feedback_url}?rating=3\" style=\"display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #344054;\">3</a></td>\n"
+"        <td style=\"padding: 0 6px 0 0;\"><a t-attf-href=\"#{feedback_url}?rating=4\" style=\"display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #027a48;\">4</a></td>\n"
+"        <td style=\"padding: 0;\"><a t-attf-href=\"#{feedback_url}?rating=5\" style=\"display: inline-block; padding: 8px 12px; border: 1px solid #d0d5dd; border-radius: 6px; text-decoration: none; color: #027a48;\">5 Very happy</a></td>\n"
+"    </tr></table>\n"
+"    <p>If the problem is not solved, reply to this email and we will reopen the ticket.</p>\n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,body_html:axs_helpdesk.mail_ticket_alarm
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"    <p>Hello,</p>\n"
+"    <p>The SLA deadline of ticket <strong t-out=\"object.name\"/> (<t t-out=\"object.subject\"/>) is\n"
+"        <strong t-out=\"str(object.sla_deadline)[:16]\"/> (UTC).</p>\n"
+"    <p style=\"margin: 20px 0;\">\n"
+"        <a t-att-href=\"object._axd_backend_url()\" style=\"background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;\">Open Ticket</a>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,body_html:axs_helpdesk.mail_ticket_assigned
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"    <p>Hello,</p>\n"
+"    <p>Ticket <strong t-out=\"object.name\"/> has been assigned to you.</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 12px 0;\">\n"
+"        <tr><td style=\"padding: 4px 12px 4px 0; color: #667085;\">Subject</td><td style=\"padding: 4px 0;\" t-out=\"object.subject\"/></tr>\n"
+"        <tr><td style=\"padding: 4px 12px 4px 0; color: #667085;\">Customer</td><td style=\"padding: 4px 0;\" t-out=\"object.partner_id.display_name or object.partner_name or ''\"/></tr>\n"
+"        <tr t-if=\"object.priority_id\"><td style=\"padding: 4px 12px 4px 0; color: #667085;\">Priority</td><td style=\"padding: 4px 0;\" t-out=\"object.priority_id.name\"/></tr>\n"
+"        <tr t-if=\"object.sla_deadline\"><td style=\"padding: 4px 12px 4px 0; color: #667085;\">SLA deadline (UTC)</td><td style=\"padding: 4px 0;\" t-out=\"str(object.sla_deadline)[:16]\"/></tr>\n"
+"    </table>\n"
+"    <p style=\"margin: 20px 0;\">\n"
+"        <a t-att-href=\"object._axd_backend_url()\" style=\"background-color: #2563eb; padding: 10px 18px; text-decoration: none; color: #ffffff; border-radius: 6px; font-size: 14px;\">Open Ticket</a>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+msgid "<option value=\"\">Let us choose</option>"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_my_home
+msgid "<strong>Support tickets</strong>"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_defaults
+msgid ""
+"A Python dictionary that will be evaluated to provide default values when "
+"creating new records for this alias."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "A ticket in \"%(current)s\" can only move to: %(allowed)s."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/whatsapp.py:0
+msgid "About your ticket %(number)s: %(subject)s"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "Accept Emails From"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.module.category,description:axs_helpdesk.module_category_helpdesk
+msgid "Access to the AXSync Helpdesk."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__access_warning
+msgid "Access warning"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_needaction
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subject__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_tag__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__active
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__active
+msgid "Active"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_mass_update__tag_action__add
+msgid "Add"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/whatsapp.py:0
+msgid "Add a mobile or phone number to the customer of %s first."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_merge__merge_description
+msgid "Add the Descriptions"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_res_users__axd_whatsapp_signature
+msgid "Added at the end of the WhatsApp messages you send from tickets."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__alarm_sent_ids
+msgid "Alarm Sent"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_id
+msgid "Alias"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_contact
+msgid "Alias Contact Security"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_domain_id
+msgid "Alias Domain"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_domain
+msgid "Alias Domain Name"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_full_name
+msgid "Alias Email"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_name
+msgid "Alias Name"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_status
+msgid "Alias Status"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_status
+msgid "Alias status assessed on the last message received."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_model_id
+msgid "Aliased Model"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "All"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.ui.menu,name:axs_helpdesk.menu_tickets
+msgid "All Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "All teams"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "All teams, compared to the period before"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "All users"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__group_ids
+msgid "Allowed Groups"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__add_user_ids
+msgid "Also Assign To"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__user_ids
+msgid "Also Assigned To"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_sla_policy_form
+msgid "Applies To"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "Apply"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_list
+msgid "Approve"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__approved
+msgid "Approved"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__approved_by_id
+msgid "Approved By"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__approved_date
+msgid "Approved Date"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_sla_policy_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_stage_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "Archived"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Archived and Merged"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Ask the customer to rate the help received when a ticket is closed."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Assign to Me"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__assign_date
+msgid "Assigned On"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__user_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__user_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__user_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "Assigned To"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+msgid "Assigned to"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__assign_method
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Assignment"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_mail_assign
+msgid "Assignment Email"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_attachment_count
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Attachments"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "Attachments sent with the ticket."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/dashboard.py:0
+msgid "Avg. resolution (hours)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__channel__backend
+msgid "Backend"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_team__assign_method__balanced
+msgid "Balanced workload"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_mass_update_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_merge_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_whatsapp_form
+msgid "Cancel"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.stage,name:axs_helpdesk.stage_cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_categories
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__category_ids
+#: model:ir.ui.menu,name:axs_helpdesk.menu_categories
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_category_list
+msgid "Categories"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_sla_policy__category_ids
+msgid "Categories the policy applies to. Leave empty for every category."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__category_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__category_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__category_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_category_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Category"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__user_id
+msgid "Changed By"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__channel
+msgid "Channel"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "Choose a rating from 1 to 5."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/mass_update.py:0
+msgid "Choose at least one value to change."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Classification"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Close"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_auto_close
+msgid "Close Inactive Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid ""
+"Close tickets when the customer has not answered your last reply for a "
+"number of days."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__is_closed
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Closed"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__close_date
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Closed On"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "Closed automatically: no reply from the customer for %s days."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "Closed by the customer."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+msgid "Closed on"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/dashboard.py:0
+msgid "Closed tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__is_closed
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_auto_close_stage_id
+msgid "Closing Stage"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__color
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_tag__color
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__color
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__color
+msgid "Color"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.feedback_page
+msgid "Comment (optional)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__company_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__company_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__company_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__company_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_list
+msgid "Company"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.ui.menu,name:axs_helpdesk.menu_config
+msgid "Configuration"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid ""
+"Confirm new tickets to the customer by email, with a link to the ticket."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_res_partner
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__partner_id
+msgid "Contact"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__working_hours
+msgid "Count Working Hours Only"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_sla_policy__working_hours
+msgid ""
+"Count only the working hours of the team. Otherwise the deadline is "
+"calculated in calendar hours."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "Create a closing stage first."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_teams
+msgid "Create a helpdesk team"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_alarms
+msgid "Create a reminder"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_sla_policies
+msgid "Create an SLA policy"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_tickets
+msgid "Create your first ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Created"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_list
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Created On"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_merge__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subject__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_tag__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__create_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "Created in the last 30 days"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "Created in the last 7 days"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_merge__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subject__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_tag__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__create_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__create_date
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+msgid "Created on"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_bounced_content
+msgid "Custom Bounced Message"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__partner_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Customer"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__rating_comment
+msgid "Customer Comment"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__commercial_partner_id
+msgid "Customer Company"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Customer Feedback"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__partner_name
+msgid "Customer Name"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Customer Portal"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__access_url
+msgid "Customer Portal URL"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__rating
+msgid "Customer Rating"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__reply_status__customer
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Customer Replied"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.team,name:axs_helpdesk.team_support
+msgid "Customer Support"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Customer Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/dashboard.py:0
+msgid "Customer rating"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "Customer rating: %(value)s / 5 (%(label)s)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Customer replies"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__portal_visible
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__portal_visible
+msgid "Customers Can Choose"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_portal_close
+msgid "Customers Can Close Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_add_customer_follower
+msgid "Customers Follow Their Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Customers can close and reopen their tickets from the portal."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Customers follow their tickets and receive the replies of your team."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.ui.menu,name:axs_helpdesk.menu_dashboard
+msgid "Dashboard"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__date
+msgid "Date"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_alarm__interval__days
+msgid "Days"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_auto_close_days
+msgid "Days Without Customer Reply"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__deadline
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "Deadline"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__is_default
+msgid "Default"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__is_default
+msgid "Default Team"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_defaults
+msgid "Default Values"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__delay_hours
+msgid "Delay (hours)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Describe the request..."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "Describe the team and the requests it handles."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__description
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__description
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__description
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__description
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Description"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_merge__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subject__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_tag__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__display_name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+msgid "Download PDF"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__duration_minutes
+msgid "Duration Minutes"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__partner_email
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_alarm__alarm_type__email
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__channel__email
+msgid "Email"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "Email Address"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_email
+msgid "Email Alias"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__template_id
+msgid "Email Template"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_domain
+msgid "Email domain e.g. 'example.com' in 'odoo@example.com'"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_stage__template_id
+msgid "Email sent to the customer when a ticket enters this stage."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "Enter a subject."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_unassigned_tickets
+msgid "Every ticket has an owner"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Existing contact"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__sla_status__failed
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket_sla__status__failed
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "Failed"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.ticket.type,name:axs_helpdesk.type_feature
+msgid "Feature Request"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_mail_feedback
+msgid "Feedback Request Email"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__fold
+msgid "Folded in Kanban"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_follower_ids
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_partner_ids
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/merge.py:0
+msgid "From %s: %s"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__previous_stage_id
+msgid "From Stage"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "Group by"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__rating__4
+msgid "Happy"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__has_message
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/whatsapp.py:0
+msgid "Hello %s,"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.module.category,name:axs_helpdesk.module_category_helpdesk
+#: model:ir.ui.menu,name:axs_helpdesk.menu_root
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_users_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_users_preferences
+msgid "Helpdesk"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_category
+msgid "Helpdesk Category"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.client,name:axs_helpdesk.action_dashboard
+#: model:ir.model,name:axs_helpdesk.model_axd_dashboard
+msgid "Helpdesk Dashboard"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_mass_update
+msgid "Helpdesk Mass Update"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_priority
+msgid "Helpdesk Priority"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_sla_policy
+msgid "Helpdesk SLA Policy"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_stage
+msgid "Helpdesk Stage"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_stage_history
+msgid "Helpdesk Stage History"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_subcategory
+msgid "Helpdesk Sub-category"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_subject
+msgid "Helpdesk Subject Type"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_tag
+msgid "Helpdesk Tag"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_team
+msgid "Helpdesk Team"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_ticket
+msgid "Helpdesk Ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_alarm
+msgid "Helpdesk Ticket Alarm"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_ticket_sla
+msgid "Helpdesk Ticket SLA"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_ticket_type
+msgid "Helpdesk Ticket Type"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,name:axs_helpdesk.mail_ticket_alarm
+msgid "Helpdesk: SLA reminder"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.server,name:axs_helpdesk.cron_alarms_ir_actions_server
+msgid "Helpdesk: SLA status and reminders"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.server,name:axs_helpdesk.cron_auto_close_ir_actions_server
+msgid "Helpdesk: close inactive tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,name:axs_helpdesk.mail_ticket_feedback
+msgid "Helpdesk: feedback request"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,name:axs_helpdesk.mail_ticket_reply
+msgid "Helpdesk: reply to customer"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,name:axs_helpdesk.mail_ticket_assigned
+msgid "Helpdesk: ticket assigned"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,name:axs_helpdesk.mail_ticket_in_progress
+msgid "Helpdesk: ticket in progress"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,name:axs_helpdesk.mail_ticket_new
+msgid "Helpdesk: ticket received"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,name:axs_helpdesk.mail_ticket_summary
+msgid "Helpdesk: ticket summary"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.priority,name:axs_helpdesk.priority_high
+msgid "High"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_alarm__interval__hours
+msgid "Hours"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket_sla__delay_hours
+msgid ""
+"Hours between the deadline and the moment the target stage was reached. "
+"Negative when reached early."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__hours_in_previous
+msgid "Hours in Previous Stage"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__assign_method
+msgid "How new tickets are assigned to the members of the team."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.feedback_page
+msgid "How satisfied are you with our help?"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_merge__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subject__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_tag__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_parent_thread_id
+msgid ""
+"ID of the parent record holding the alias (example: project holding the task"
+" creation alias)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__message_needaction
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__message_has_error
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__message_has_sms_error
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__message_has_error
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_bounced_content
+msgid ""
+"If set, this content will automatically be sent out to unauthorized users "
+"instead of the default message."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.stage,name:axs_helpdesk.stage_in_progress
+msgid "In Progress"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_sla_policy__time_hours
+msgid "In hours."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.ticket.type,name:axs_helpdesk.type_incident
+msgid "Incident"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__note
+msgid "Internal Note"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_sla_policy_form
+msgid "Internal notes about the policy"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_whatsapp_wizard__phone
+msgid ""
+"International number with the country code, for example +971 50 123 4567."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__interval
+msgid "Interval"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_is_follower
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_merge__target_id
+msgid "Keep Ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Largest file customers can attach to a new ticket from the portal."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__last_assigned_user_id
+msgid "Last Assigned User"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__last_customer_reply
+msgid "Last Customer Reply"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__last_staff_reply
+msgid "Last Staff Reply"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__stage_date
+msgid "Last Stage Change"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_merge__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subject__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_tag__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__write_uid
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_merge__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subject__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_tag__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__write_date
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "Last update"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Latest tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Loading the dashboard..."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_incoming_local
+msgid "Local-part based incoming detection"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_mass_update__note
+msgid "Logged on every ticket."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.priority,name:axs_helpdesk.priority_low
+msgid "Low"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_priority__sequence
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__priority_sequence
+msgid "Lower numbers come first."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "MB"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+msgid "MB each."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:res.groups,name:axs_helpdesk.group_manager
+msgid "Manager"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_team__assign_method__manual
+msgid "Manual"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_mass_update
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_mass_update_form
+msgid "Mass Update"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_portal_attachment_mb
+msgid "Maximum Attachment Size (MB)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__member_ids
+msgid "Members"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_merge_form
+msgid "Merge"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_merge
+msgid "Merge Helpdesk Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_merge
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_merge_form
+msgid "Merge Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Merged"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__merged_into_id
+msgid "Merged Into"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/merge.py:0
+msgid "Merged into %s."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/merge.py:0
+msgid "Merged tickets: %s."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__message
+msgid "Message"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_has_error
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_ids
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__sla_status__reached
+msgid "Met"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_alarm__interval__minutes
+msgid "Minutes"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_my_tickets
+#: model:ir.ui.menu,name:axs_helpdesk.menu_my_tickets
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "My Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+msgid "My problem is solved, close the ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_my_home
+msgid "My tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subject__name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_tag__name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__name
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__name
+msgid "Name"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_my_home
+msgid "Need help? Send us a ticket and follow it here."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__rating__3
+msgid "Neutral"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.stage,name:axs_helpdesk.stage_new
+msgid "New"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "New Ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_my_home
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "New ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/dashboard.py:0
+msgid "New tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "Newest"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Next Stage"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__next_stage_ids
+msgid "Next Stages"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__sla_status__none
+msgid "No SLA"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+msgid "No description."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "No open ticket."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "No subject"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_my_tickets
+msgid "No ticket assigned to you"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "No ticket found."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "No ticket in this period."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "No ticket yet."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+#: code:addons/axs_helpdesk/models/dashboard.py:0
+msgid "None"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.priority,name:axs_helpdesk.priority_normal
+msgid "Normal"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Notifications"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__name
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "Number"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_needaction_counter
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_has_error_counter
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__message_needaction_counter
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__message_has_error_counter
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "Number, subject or text"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__portal_visible
+msgid "Offer this team in the ticket form of the customer portal."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket_type__portal_visible
+msgid "Offer this type in the ticket form of the customer portal."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__sla_status__ongoing
+msgid "On Track"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "On track"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket_sla__status__ongoing
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "Ongoing"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/dashboard.py:0
+msgid "Only helpdesk users can open the dashboard."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_stage__group_ids
+msgid ""
+"Only members of these groups can move a ticket into this stage. Leave empty "
+"to allow every helpdesk user."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/team.py:0
+msgid "Only one team can be the default team of a company."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/sla.py:0
+msgid "Only team leaders and helpdesk managers can approve SLA policies."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_mass_update_form
+msgid "Only the values you fill in are changed, on"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Open"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__open_ticket_count
+msgid "Open Ticket Count"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/team.py:0
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_list
+msgid "Open Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_whatsapp_form
+msgid "Open WhatsApp"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/dashboard.py:0
+msgid "Open tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Open tickets by priority"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Open tickets by stage"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Open tickets by team"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_force_thread_id
+msgid ""
+"Optional ID of a thread (record) to which all incoming messages will be "
+"attached, even if they did not reply to it. If set, this will disable the "
+"creation of new records completely."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_mass_update_form
+msgid "Optional note logged on every ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Other Information"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__user_ids
+msgid "Other users working on the ticket. They see it and are notified."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__overdue_ticket_count
+msgid "Overdue Ticket Count"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/team.py:0
+msgid "Overdue Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_parent_model_id
+msgid "Parent Model"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_parent_thread_id
+msgid "Parent Record Thread ID"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_parent_model_id
+msgid ""
+"Parent model holding the alias. The model holding the alias reference is not"
+" necessarily the model given by alias_model_id (example: project "
+"(parent_model) and task (model))"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__partner_ticket_count
+msgid "Partner Ticket Count"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "People"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__partner_phone
+msgid "Phone"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "Policy"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_contact
+msgid ""
+"Policy to post a message on the document using the mailgateway.\n"
+"- everyone: everyone can post\n"
+"- partners: only authenticated partners\n"
+"- followers: only followers of the related document or members of following channels\n"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_alarm__alarm_type__popup
+msgid "Pop-up"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__channel__portal
+msgid "Portal"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__access_url
+msgid "Portal Access URL"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_priorities
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__priority_ids
+#: model:ir.ui.menu,name:axs_helpdesk.menu_priorities
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_priority_list
+msgid "Priorities"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_sla_policy__priority_ids
+msgid "Priorities the policy applies to. Leave empty for every priority."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__priority_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__priority_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Priority"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_priority__is_default
+msgid "Priority of new tickets when none is chosen."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Product"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__product_ids
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Products"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.ticket.type,name:axs_helpdesk.type_question
+msgid "Question"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_team__assign_method__random
+msgid "Random"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__rating_date
+msgid "Rated On"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Rating"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__rating_value
+msgid "Rating (1-5)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,subject:axs_helpdesk.mail_ticket_reply
+msgid "Re: [{{ object.name }}] {{ object.subject }}"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket_sla__status__reached
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "Reached"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__reached_date
+msgid "Reached On"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__alias_force_thread_id
+msgid "Record Thread ID"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+msgid "Reference"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Refresh"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__duration
+msgid "Remind Before"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_alarms
+msgid ""
+"Remind the assigned users by email or pop-up before the SLA deadline of "
+"their tickets."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,subject:axs_helpdesk.mail_ticket_alarm
+msgid "Reminder: [{{ object.name }}] is due soon"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_mass_update__tag_action__remove
+msgid "Remove"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Reopen"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+msgid "Reopen the ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "Reopened by the customer."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_mass_update__tag_action__replace
+msgid "Replace"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__replied_date
+msgid "Replied On"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Reply"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__reply_status
+msgid "Reply Status"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "Reply to Customer"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.ui.menu,name:axs_helpdesk.menu_reporting
+msgid "Reporting"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__resolution_hours
+msgid "Resolution Time (hours)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_team__assign_method__round_robin
+msgid "Round robin"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__sla_ids
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_list
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "SLA"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_ticket_slas
+#: model:ir.ui.menu,name:axs_helpdesk.menu_sla_analysis
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_graph
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_pivot
+msgid "SLA Analysis"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__sla_deadline
+msgid "SLA Deadline"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "SLA Failed"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "SLA On Track"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_sla_policies
+#: model:ir.ui.menu,name:axs_helpdesk.menu_sla_policies
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_sla_policy_list
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "SLA Policies"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__policy_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_sla_policy_form
+msgid "SLA Policy"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__sla_status
+msgid "SLA Status"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/sla.py:0
+msgid "SLA approved: %s"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+msgid "SLA deadline"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#. odoo-python
+#: code:addons/axs_helpdesk/models/dashboard.py:0
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_kanban
+msgid "SLA failed"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__message_has_sms_error
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "Search"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__access_token
+msgid "Security Token"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:res.groups,comment:axs_helpdesk.group_manager
+msgid "Sees every ticket and manages the helpdesk configuration."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:res.groups,comment:axs_helpdesk.group_leader
+msgid ""
+"Sees every ticket of his teams, the customer ratings, and approves SLA "
+"policies."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/merge.py:0
+msgid "Select at least two tickets to merge."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/mass_update.py:0
+msgid "Select the tickets to update."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Send Ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model,name:axs_helpdesk.model_axd_whatsapp_wizard
+msgid "Send a Ticket by WhatsApp"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid ""
+"Send a ticket to the customer by WhatsApp, with the signature of the user."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_whatsapp_form
+msgid "Send by WhatsApp"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.feedback_page
+msgid "Send feedback"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+msgid "Send ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "Send us a new ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__sequence
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_priority__sequence
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__sequence
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__sequence
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subcategory__sequence
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_subject__sequence
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__sequence
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__priority_sequence
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_type__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.ticket.type,name:axs_helpdesk.type_request
+msgid "Service Request"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_sla_policies
+msgid ""
+"Set how fast tickets must reach a stage, by team, priority, type or "
+"category."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_settings
+#: model:ir.ui.menu,name:axs_helpdesk.menu_settings
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "Settings"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Short summary of the request"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "Show"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__sla_count
+msgid "Sla Count"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__sla_policy_count
+msgid "Sla Policy Count"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.stage,name:axs_helpdesk.stage_solved
+msgid "Solved"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "Sort by"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__reply_status__staff
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Staff Replied"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Staff replies"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__stage_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__stage_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__stage_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_stage_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Stage"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_stage_history
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__history_ids
+#: model:ir.ui.menu,name:axs_helpdesk.menu_stage_history
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_stage_history_list
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_stage_history_pivot
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Stage History"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_staff_reply_stage_id
+msgid "Stage When Staff Replies"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_customer_reply_stage_id
+msgid "Stage When the Customer Replies"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid ""
+"Stage of a ticket when the customer replies by email or from the portal."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Stage of a ticket when your team replies to the customer."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_stages
+#: model:ir.ui.menu,name:axs_helpdesk.menu_stages
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_stage_list
+msgid "Stages"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_stage__next_stage_ids
+msgid ""
+"Stages a ticket can move to from this stage. Leave empty to allow any stage."
+" Helpdesk managers can always move tickets freely."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__status
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "Status"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/whatsapp.py:0
+msgid "Status: %s"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_subcategories
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_category__subcategory_ids
+#: model:ir.ui.menu,name:axs_helpdesk.menu_subcategories
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_subcategory_list
+msgid "Sub-categories"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__subcategory_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+msgid "Sub-category"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__subject
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+msgid "Subject"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__subject_id
+msgid "Subject Type"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_subjects
+#: model:ir.ui.menu,name:axs_helpdesk.menu_subjects
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_subject_list
+msgid "Subject Types"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__tag_ids
+msgid "Tag List"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_tags
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__tag_action
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__tag_ids
+#: model:ir.ui.menu,name:axs_helpdesk.menu_tags
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_tag_list
+msgid "Tags"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_sla_policy_form
+msgid "Target"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__stage_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__stage_id
+msgid "Target Stage"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__team_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__team_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__team_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "Team"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__leader_id
+#: model:res.groups,name:axs_helpdesk.group_leader
+msgid "Team Leader"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_teams
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__team_ids
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__team_ids
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage__team_ids
+#: model:ir.ui.menu,name:axs_helpdesk.menu_teams
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_list
+msgid "Teams"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_teams
+msgid ""
+"Teams group the people who handle tickets. Each team can have its own email address, working hours\n"
+"                and assignment method."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_stage__team_ids
+msgid "Teams that use this stage. Leave empty to use it for every team."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_sla_policy__team_ids
+msgid "Teams the policy applies to. Leave empty for every team."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_alarm__team_ids
+msgid "Teams whose tickets get this reminder. Leave empty for every team."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Teams, email addresses, stages, SLA policies and reminders."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Teams, stages and SLA"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+msgid ""
+"Tell us what you need. We reply by email and you can follow the ticket here."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Tell users by email when a ticket is assigned to them."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.feedback_page
+msgid "Thank you for your feedback."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+msgid "Thank you. Your ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/whatsapp.py:0
+msgid "The WhatsApp number is not valid."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_merge_form
+msgid ""
+"The conversation, attachments, followers, products and tags of the other tickets\n"
+"                    move to the ticket you keep. The other tickets are archived."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+msgid "The file %(name)s is larger than %(size)s MB."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_model_id
+msgid ""
+"The model (Odoo Document Kind) to which this alias corresponds. Any incoming"
+" email that does not reply to an existing record will cause the creation of "
+"a new record of this model (e.g. a Project Task)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__alias_name
+msgid ""
+"The name of the email alias, e.g. 'jobs' if you want to catch emails for "
+"<jobs@example.odoo.com>"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_merge__target_id
+msgid "The other tickets are merged into this one and archived."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_sla_policy__stage_id
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket_sla__stage_id
+msgid "The policy is met when the ticket reaches this stage or a later one."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "The rating must be between 1 and 5."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.constraint,message:axs_helpdesk.constraint_axd_alarm_duration_positive
+msgid "The reminder time must be positive."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "The sub-category must belong to the category of the ticket."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.constraint,message:axs_helpdesk.constraint_axd_ticket_name_company_uniq
+msgid "The ticket number must be unique."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.constraint,message:axs_helpdesk.constraint_axd_sla_policy_time_positive
+msgid "The time to reach must be positive."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.constraint,message:axs_helpdesk.constraint_axd_tag_name_uniq
+msgid "This tag already exists."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.actions.report,name:axs_helpdesk.action_report_ticket
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_stage_history__ticket_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket_sla__ticket_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__ticket_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Ticket"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "Ticket %s is already in the last stage."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/alarm.py:0
+msgid "Ticket %s is due soon"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_alarms
+#: model:ir.ui.menu,name:axs_helpdesk.menu_alarms
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_alarm_list
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Ticket Alarms"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_ticket_analysis
+#: model:ir.ui.menu,name:axs_helpdesk.menu_ticket_analysis
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_graph
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_pivot
+msgid "Ticket Analysis"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__ticket_count
+msgid "Ticket Count"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "Ticket Flow"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_mail_new
+msgid "Ticket Received Email"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.actions.act_window,name:axs_helpdesk.action_types
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__type_ids
+#: model:ir.ui.menu,name:axs_helpdesk.menu_types
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_type_list
+msgid "Ticket Types"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_sla_policy__type_ids
+msgid "Ticket types the policy applies to. Leave empty for every type."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/res_partner.py:0
+#: model:ir.actions.act_window,name:axs_helpdesk.action_tickets
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__ticket_ids
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_merge__ticket_ids
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__ticket_ids
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_partner__axd_ticket_count
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_users__axd_ticket_count
+#: model:ir.ui.menu,name:axs_helpdesk.menu_tickets_root
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_tickets
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_partner_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_activity
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_calendar
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_list
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_tickets
+msgid ""
+"Tickets also arrive from the customer portal and from the email address of "
+"each team."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.actions.act_window,help:axs_helpdesk.action_my_tickets
+msgid ""
+"Tickets assigned to you, or on which you work with a colleague, appear here."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__is_default
+msgid "Tickets created without a team are given to this team."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "Tickets from emails sent to"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_stage__is_closed
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__is_closed
+msgid ""
+"Tickets in this stage are solved or closed. The closing date is set and the "
+"customer can be asked for feedback."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "Tickets of %s"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/merge.py:0
+msgid "Tickets of different companies cannot be merged."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_stage_history__hours_in_previous
+msgid "Time the ticket spent in the stage it left."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_sla_policy__time_hours
+msgid "Time to Reach"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_sla_search
+msgid "To Approve"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_stage_history_list
+msgid "Total"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_form
+msgid "Tracking"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/controllers/portal.py:0
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_alarm__alarm_type
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_mass_update__type_id
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__type_id
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.report_ticket_document
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Type"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/dashboard.py:0
+#: model:ir.ui.menu,name:axs_helpdesk.menu_unassigned
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_ticket_search
+msgid "Unassigned"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__unassigned_ticket_count
+msgid "Unassigned Ticket Count"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/team.py:0
+#: model:ir.actions.act_window,name:axs_helpdesk.action_unassigned_tickets
+msgid "Unassigned Tickets"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__rating__2
+msgid "Unhappy"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+msgid "Up to 10 files,"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_mass_update_form
+msgid "Update"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.priority,name:axs_helpdesk.priority_urgent
+msgid "Urgent"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+#: model:ir.model,name:axs_helpdesk.model_res_users
+#: model:res.groups,name:axs_helpdesk.group_user
+msgid "User"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__rating__5
+msgid "Very happy"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields.selection,name:axs_helpdesk.selection__axd_ticket__rating__1
+msgid "Very unhappy"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/whatsapp.py:0
+msgid "View your ticket: %s"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:axd.stage,name:axs_helpdesk.stage_waiting
+msgid "Waiting for Customer"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__website_message_ids
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_ticket__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__website_message_ids
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_ticket__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_new_ticket
+msgid "What happened? What did you expect?"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_config_settings__axd_whatsapp
+msgid "WhatsApp Messages"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_whatsapp_wizard__phone
+msgid "WhatsApp Number"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_res_users__axd_whatsapp_signature
+msgid "WhatsApp Signature"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/wizard/whatsapp.py:0
+msgid "WhatsApp message to"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "WhatsApp messages are turned off in the helpdesk settings."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_whatsapp_form
+msgid ""
+"WhatsApp opens in a new tab with the message ready to send. The message is\n"
+"                    logged on the ticket."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_stage_form
+msgid "When should a ticket be in this stage?"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,field_description:axs_helpdesk.field_axd_team__resource_calendar_id
+msgid "Working Hours"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:ir.model.fields,help:axs_helpdesk.field_axd_team__resource_calendar_id
+msgid "Working schedule used to calculate SLA deadlines in working hours."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Workload"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:res.groups,comment:axs_helpdesk.group_user
+msgid ""
+"Works on the tickets assigned to him and on the unassigned tickets of his "
+"teams."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-python
+#: code:addons/axs_helpdesk/models/ticket.py:0
+msgid "You are not allowed to move tickets to the stage \"%s\"."
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Your teams, compared to the period before"
+msgstr ""
+
+#. module: axs_helpdesk
+#. odoo-javascript
+#: code:addons/axs_helpdesk/static/src/js/dashboard.js:0
+msgid "Your tickets, compared to the period before"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,subject:axs_helpdesk.mail_ticket_feedback
+msgid "[{{ object.name }}] How did we do?"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,subject:axs_helpdesk.mail_ticket_assigned
+msgid "[{{ object.name }}] Ticket assigned to you: {{ object.subject }}"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,subject:axs_helpdesk.mail_ticket_in_progress
+msgid "[{{ object.name }}] We are working on your request"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,subject:axs_helpdesk.mail_ticket_new
+msgid "[{{ object.name }}] We received your request: {{ object.subject }}"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model:mail.template,subject:axs_helpdesk.mail_ticket_summary
+msgid "[{{ object.name }}] {{ object.subject }}"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_settings
+msgid "days, to stage"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_users_form
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_users_preferences
+msgid "e.g. Sara, Customer Support"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "e.g. Technical Support"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_sla_policy_form
+msgid "e.g. Urgent tickets solved in 4 hours"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_my_home
+msgid "open ticket(s)"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_team_form
+msgid "support"
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.view_mass_update_form
+msgid "tickets."
+msgstr ""
+
+#. module: axs_helpdesk
+#: model_terms:ir.ui.view,arch_db:axs_helpdesk.portal_ticket
+msgid "was created. We will get back to you soon."
+msgstr ""
