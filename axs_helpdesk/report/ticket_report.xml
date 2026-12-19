@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_ticket" model="ir.actions.report">
+        <field name="name">Ticket</field>
+        <field name="model">axd.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_helpdesk.report_ticket</field>
+        <field name="print_report_name">'Ticket %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_axd_ticket"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_ticket_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang or o.env.lang)"/>
+            <t t-set="address">
+                <div t-if="o.partner_id" t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name', 'phone', 'email'], 'no_marker': True}"/>
+                <div t-else="">
+                    <div t-out="o.partner_name"/>
+                    <div t-out="o.partner_email"/>
+                </div>
+            </t>
+            <div class="page">
+                <h2>Ticket <span t-out="o.name"/></h2>
+                <h4 class="mb-4" t-out="o.subject"/>
+                <table class="table table-sm table-borderless mb-4">
+                    <tr>
+                        <td class="text-muted" style="width: 20%;">Status</td><td style="width: 30%;" t-out="o.stage_id.name"/>
+                        <td class="text-muted" style="width: 20%;">Created on</td><td><span t-field="o.create_date" t-options="{'widget': 'date'}"/></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Team</td><td t-out="o.team_id.name or ''"/>
+                        <td class="text-muted">Assigned to</td><td t-out="o.user_id.name or ''"/>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Priority</td><td t-out="o.priority_id.name or ''"/>
+                        <td class="text-muted">Type</td><td t-out="o.type_id.name or ''"/>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Category</td><td><t t-out="o.category_id.name or ''"/><t t-if="o.subcategory_id"> / <t t-out="o.subcategory_id.name"/></t></td>
+                        <td class="text-muted">Closed on</td><td><span t-if="o.close_date" t-field="o.close_date" t-options="{'widget': 'date'}"/></td>
+                    </tr>
+                    <tr t-if="o.sla_deadline">
+                        <td class="text-muted">SLA deadline</td><td><span t-field="o.sla_deadline"/></td>
+                        <td/><td/>
+                    </tr>
+                </table>
+                <div t-if="o.description" class="mb-4">
+                    <h5>Description</h5>
+                    <div t-field="o.description"/>
+                </div>
+                <div t-if="o.product_ids">
+                    <h5>Products</h5>
+                    <table class="table table-sm">
+                        <thead><tr><th>Reference</th><th>Product</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="o.product_ids" t-as="product">
+                                <td t-out="product.default_code or ''"/>
+                                <td t-out="product.name"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="axs_helpdesk.report_ticket_document" t-lang="o.partner_id.lang or o.env.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

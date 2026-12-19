@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.axs.helpdesk</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_axd_tickets" type="object" class="oe_stat_button" icon="support" groups="axs_helpdesk.group_user">
+                    <field name="axd_ticket_count" widget="statinfo" string="Tickets"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_form" model="ir.ui.view">
+        <field name="name">res.users.form.axs.helpdesk</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Helpdesk" name="axd_helpdesk">
+                    <group>
+                        <field name="axd_whatsapp_signature" placeholder="e.g. Sara, Customer Support"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_preferences" model="ir.ui.view">
+        <field name="name">res.users.preferences.axs.helpdesk</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Helpdesk" name="axd_helpdesk" groups="axs_helpdesk.group_user">
+                    <group>
+                        <field name="axd_whatsapp_signature" readonly="0" placeholder="e.g. Sara, Customer Support"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,44 @@
+id,name,model_id,group_id/id,operation,domain
+access_axd_ticket_type_user,axd.ticket.type user,axd.ticket.type,group_user,r,
+access_axd_ticket_type_manager,axd.ticket.type manager,axd.ticket.type,group_manager,crud,
+access_axd_subject_user,axd.subject user,axd.subject,group_user,r,
+access_axd_subject_manager,axd.subject manager,axd.subject,group_manager,crud,
+access_axd_tag_user,axd.tag user,axd.tag,group_user,r,
+access_axd_tag_manager,axd.tag manager,axd.tag,group_manager,crud,
+access_axd_category_user,axd.category user,axd.category,group_user,r,
+access_axd_category_manager,axd.category manager,axd.category,group_manager,crud,
+access_axd_subcategory_user,axd.subcategory user,axd.subcategory,group_user,r,
+access_axd_subcategory_manager,axd.subcategory manager,axd.subcategory,group_manager,crud,
+access_axd_priority_user,axd.priority user,axd.priority,group_user,r,
+access_axd_priority_manager,axd.priority manager,axd.priority,group_manager,crud,
+access_axd_stage_user,axd.stage user,axd.stage,group_user,r,
+access_axd_stage_manager,axd.stage manager,axd.stage,group_manager,crud,
+access_axd_team_user,axd.team user,axd.team,group_user,r,
+access_axd_team_manager,axd.team manager,axd.team,group_manager,crud,
+access_axd_sla_policy_user,axd.sla.policy user,axd.sla.policy,group_user,r,
+access_axd_sla_policy_manager,axd.sla.policy manager,axd.sla.policy,group_manager,crud,
+access_axd_alarm_user,axd.alarm user,axd.alarm,group_user,r,
+access_axd_alarm_manager,axd.alarm manager,axd.alarm,group_manager,crud,
+access_axd_ticket_type_portal,axd.ticket.type portal,axd.ticket.type,base.group_portal,r,
+access_axd_category_portal,axd.category portal,axd.category,base.group_portal,r,
+access_axd_subcategory_portal,axd.subcategory portal,axd.subcategory,base.group_portal,r,
+access_axd_priority_portal,axd.priority portal,axd.priority,base.group_portal,r,
+access_axd_stage_portal,axd.stage portal,axd.stage,base.group_portal,r,
+access_axd_team_portal,axd.team portal,axd.team,base.group_portal,r,
+access_axd_tag_portal,axd.tag portal,axd.tag,base.group_portal,r,
+access_axd_tag_user_create,axd.tag user create,axd.tag,group_user,cr,
+access_axd_ticket_user,Helpdesk user: own tickets and unassigned tickets of his teams,axd.ticket,group_user,cru,"['|', '|', ('user_id', '=', user.id), ('user_ids', 'in', [user.id]), '&', ('user_id', '=', False), '|', ('team_id', '=', False), ('team_id.member_ids', 'in', [user.id])]"
+access_axd_ticket_leader,Helpdesk team leader: tickets of his teams,axd.ticket,group_leader,cru,"['|', '|', '|', '|', ('user_id', '=', user.id), ('user_ids', 'in', [user.id]), ('team_id', '=', False), ('team_id.leader_id', '=', user.id), ('team_id.member_ids', 'in', [user.id])]"
+access_axd_ticket_manager,Helpdesk manager: all tickets,axd.ticket,group_manager,crud,
+access_axd_ticket_portal,Helpdesk portal: tickets of the customer's company,axd.ticket,base.group_portal,r,"[('commercial_partner_id', '=', user.commercial_partner_id.id)]"
+rule_ticket_company,Helpdesk tickets: allowed companies,axd.ticket,,crud,"[('company_id', 'in', company_ids)]"
+access_axd_ticket_sla_user,Helpdesk user: SLA of his tickets,axd.ticket.sla,group_user,r,"['|', '|', ('ticket_id.user_id', '=', user.id), ('ticket_id.user_ids', 'in', [user.id]), '&', ('ticket_id.user_id', '=', False), '|', ('ticket_id.team_id', '=', False), ('ticket_id.team_id.member_ids', 'in', [user.id])]"
+access_axd_ticket_sla_leader,Helpdesk team leader: SLA of his teams,axd.ticket.sla,group_leader,ru,"['|', '|', '|', '|', ('ticket_id.user_id', '=', user.id), ('ticket_id.user_ids', 'in', [user.id]), ('ticket_id.team_id', '=', False), ('ticket_id.team_id.leader_id', '=', user.id), ('ticket_id.team_id.member_ids', 'in', [user.id])]"
+access_axd_ticket_sla_manager,Helpdesk manager: all SLA,axd.ticket.sla,group_manager,crud,
+access_axd_stage_history_user,axd.stage.history user,axd.stage.history,group_user,r,
+access_axd_stage_history_manager,axd.stage.history manager,axd.stage.history,group_manager,crud,
+access_axd_mass_update_user,axd.mass.update user,axd.mass.update,group_user,crud,
+access_axd_merge_user,axd.merge user,axd.merge,group_user,crud,
+access_axd_whatsapp_wizard_user,axd.whatsapp.wizard user,axd.whatsapp.wizard,group_user,crud,
+rule_team_company,Helpdesk teams: allowed companies,axd.team,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_sla_policy_company,Helpdesk SLA policies: allowed companies,axd.sla.policy,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
